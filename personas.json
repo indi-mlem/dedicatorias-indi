@@ -24,6 +24,10 @@
   "slug": "beltran-baldominos"
  },
  {
+  "nombre": "Blanca Rosado",
+  "slug": "blanca-rosado"
+ },
+ {
   "nombre": "Briandita",
   "slug": "briandita"
  },
@@ -38,10 +42,6 @@
  {
   "nombre": "Cecilia Parra",
   "slug": "cecilia-parra"
- },
- {
-  "nombre": "Cecilia Méliz y Vicky",
-  "slug": "cecilia-meliz-y-vicky"
  },
  {
   "nombre": "Fede Villamagna",
@@ -98,9 +98,5 @@
  {
   "nombre": "Yinna",
   "slug": "yinna"
- },
- {
-  "nombre": "Yinna y Noah",
-  "slug": "yinna-y-noah"
  }
 ]
