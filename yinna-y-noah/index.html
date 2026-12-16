@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una dedicatoria de Yinna y Noah</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100svh;display:flex;justify-content:center;align-items:flex-start;background:#fdf3e7;font-family:Georgia,serif;color:#3b2a20;text-align:center}
+  main{padding:10px 14px 14px;max-width:420px;width:100%}
+  .carrusel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;height:min(55svh,calc((100vw - 28px)*1.25),500px);background:#0b0b0b;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+  .carrusel::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;scroll-snap-align:center;overflow:hidden;padding:30px 12px;display:flex;align-items:center;justify-content:center}
+  .slide::before,.slide::after{content:"";position:absolute;left:0;right:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='30'%3E%3Crect x='5' y='9' width='12' height='12' rx='3' fill='%23fdf3e7'/%3E%3C/svg%3E") repeat-x center}
+  .slide::before{top:0}
+  .slide::after{bottom:0}
+  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;display:block}
+  .puntos{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}
+  .puntos i{width:8px;height:8px;border-radius:50%;background:#3b2a20;opacity:.25;transition:opacity .2s,transform .2s;cursor:pointer}
+  .puntos i.on{opacity:.85;transform:scale(1.25)}
+  .todas{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#3b2a20;color:#fdf3e7;font-size:.85rem;text-decoration:none;font-family:Georgia,serif}
+  main>.fila{text-align:left}
+  h1{font-size:1.35rem;margin:6px 0 2px}
+  p{margin:0 0 10px;font-size:.92rem;opacity:.75}
+  audio{width:100%}
+</style>
+</head>
+<body>
+<main>
+  <div class="fila"><a class="todas" href="../">← Todas las dedicatorias</a></div>
+  <div class="marco">
+    <div class="carrusel" id="c">
+      <div class="slide"><img src="foto1.jpeg" alt="Foto de Yinna y Noah" decoding="async"></div>
+    </div>
+  </div>
+
+  <h1>🎂 Feliz cumpleaños, Indi</h1>
+  <p>Una dedicatoria de Yinna y Noah. Su audio estará disponible muy pronto.</p>
+
+</main>
+<script>
+(function(){
+  var c=document.getElementById('c'),pts=document.querySelectorAll('.puntos i'),n=pts.length;
+  function actual(){return Math.round(c.scrollLeft/c.clientWidth);}
+  function marca(){var k=actual();pts.forEach(function(p,j){p.classList.toggle('on',j===k)});}
+  if(n>1){
+    c.addEventListener('scroll',marca,{passive:true});
+    pts.forEach(function(p,j){p.addEventListener('click',function(){c.scrollTo({left:j*c.clientWidth,behavior:'smooth'});});});
+    var tocado=false;['touchstart','mousedown','wheel'].forEach(function(e){c.addEventListener(e,function(){tocado=true;},{passive:true,once:true});});
+    setTimeout(function(){if(tocado)return;c.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){if(!tocado)c.scrollTo({left:0,behavior:'smooth'});},550);},900);
+    marca();
+  }
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Yinna y Noah',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpeg'}]});
+  }
+})();
+</script>
+</body>
+</html>
