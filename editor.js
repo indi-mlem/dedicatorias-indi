@@ -18,6 +18,7 @@
     '.ed button{font:inherit;font-size:1rem;border:0;border-radius:999px;padding:11px 22px;background:#3b2a20;color:#fdf3e7;border:1px solid rgba(253,243,231,.4)}' +
     '.ed .fm{font-size:.85rem;padding:7px 14px}.ed .fm.on{background:#fdf3e7;color:#3b2a20}' +
     '.ed .si{background:#fdf3e7;color:#3b2a20;font-weight:bold}' +
+    '.ed .port{font-size:.9rem;padding:8px 16px}.ed .port.on{background:#e8b84a;color:#3b2a20;border-color:#e8b84a}' +
     '.toast-ed{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#3b2a20;color:#fdf3e7;border-radius:14px;padding:12px 14px;font:0.9rem Georgia,serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
     '.toast-ed textarea{width:100%;margin-top:8px;height:60px}';
   document.head.appendChild(css);
@@ -45,7 +46,7 @@
   // recortes ya guardados en este navegador
   c.querySelectorAll('.slide img').forEach(function (img) {
     var r = store[img.dataset.f];
-    if (r) aplicar(img, r);
+    if (Array.isArray(r)) aplicar(img, r);
   });
 
   function aviso(texto, copia) {
@@ -84,6 +85,7 @@
     el.innerHTML = '<div class="ed-ayuda">Pellizca para acercar · arrastra para encuadrar</div>' +
       '<div class="ed-caja"><img alt=""></div>' +
       '<div class="ed-fmt"></div>' +
+      '<button class="port"></button>' +
       '<div class="ed-bot"><button class="no">Cancelar</button><button class="si">Guardar</button></div>';
     document.body.appendChild(el);
     var caja = el.querySelector('.ed-caja'), im = caja.querySelector('img');
@@ -91,6 +93,13 @@
     var W, H, s, minS, tx, ty;
     var formatos = [['Original', nw / nh], ['3:4', 3 / 4], ['4:3', 4 / 3], ['1:1', 1]];
     var fm = el.querySelector('.ed-fmt');
+    var slug = c.dataset.slug || '', claveP = '@portada:' + slug;
+    var actual = store[claveP] !== undefined ? store[claveP] : (c.dataset.portada || '');
+    var esPortada = actual === nombre, eraPortada = esPortada;
+    var bp = el.querySelector('.port');
+    function pintaP() { bp.classList.toggle('on', esPortada); bp.textContent = esPortada ? '★ Esta es la foto de portada' : '☆ Poner como foto de portada'; }
+    bp.onclick = function () { esPortada = !esPortada; pintaP(); };
+    pintaP();
 
     function poner(ar, btn) {
       fm.querySelectorAll('.fm').forEach(function (b) { b.classList.toggle('on', b === btn); });
@@ -156,6 +165,7 @@
       r[0] = Math.max(0, r[0]); r[1] = Math.max(0, r[1]);
       r[2] = Math.min(r[2], 1 - r[0]); r[3] = Math.min(r[3], 1 - r[1]);
       store[nombre] = r;
+      if (esPortada) store[claveP] = nombre; else if (eraPortada) store[claveP] = '';
       try { localStorage.setItem(CLAVE, JSON.stringify(store)); } catch (e) {}
       aplicar(img, r);
       el.remove();
