@@ -1,122 +1,152 @@
 [
  {
   "nombre": "Alonso Baldominos",
-  "slug": "alonso-baldominos"
+  "slug": "alonso-baldominos",
+  "ratio": 1.328
  },
  {
   "nombre": "Andrei",
-  "slug": "andrei"
+  "slug": "andrei",
+  "ratio": 1.328
  },
  {
   "nombre": "Andrés Fuica",
-  "slug": "andres-fuica"
+  "slug": "andres-fuica",
+  "ratio": 1.78
  },
  {
   "nombre": "Antonio",
-  "slug": "antonio"
- },
- {
-  "nombre": "África Barranco",
-  "slug": "africa-barranco"
- },
- {
-  "nombre": "Blanca Rosado",
-  "slug": "blanca-rosado"
- },
- {
-  "nombre": "Briandita",
-  "slug": "briandita"
- },
- {
-  "nombre": "Casta",
-  "slug": "casta"
- },
- {
-  "nombre": "Cecilia Méliz",
-  "slug": "cecilia-meliz"
- },
- {
-  "nombre": "Cecilia Parra",
-  "slug": "cecilia-parra"
- },
- {
-  "nombre": "Fede Villamagna",
-  "slug": "fede-villamagna"
- },
- {
-  "nombre": "Gilberto",
-  "slug": "gilberto"
- },
- {
-  "nombre": "Jacobo Baldominos",
-  "slug": "jacobo-baldominos"
- },
- {
-  "nombre": "Juan Ibarra",
-  "slug": "juan-ibarra"
- },
- {
-  "nombre": "Kat",
-  "slug": "kat"
- },
- {
-  "nombre": "Lazar Bukumirovic",
-  "slug": "lazar-bukumirovic"
- },
- {
-  "nombre": "Luis Cea",
-  "slug": "luis-cea"
- },
- {
-  "nombre": "Migdalia Ibarra",
-  "slug": "migdalia-ibarra"
- },
- {
-  "nombre": "Noah",
-  "slug": "noah"
- },
- {
-  "nombre": "Samu Méliz",
-  "slug": "samu-meliz"
- },
- {
-  "nombre": "Sandro",
-  "slug": "sandro"
- },
- {
-  "nombre": "Sara",
-  "slug": "sara"
- },
- {
-  "nombre": "Seren Méliz",
-  "slug": "seren-meliz"
- },
- {
-  "nombre": "Una",
-  "slug": "una"
- },
- {
-  "nombre": "Víctor Castro",
-  "slug": "victor-castro"
- },
- {
-  "nombre": "Yinna",
-  "slug": "yinna"
+  "slug": "antonio",
+  "ratio": 1.332
  },
  {
   "nombre": "Beltrán Baldominos",
-  "slug": "beltran-baldominos"
+  "slug": "beltran-baldominos",
+  "ratio": 1.776
+ },
+ {
+  "nombre": "Blanca Rosado",
+  "slug": "blanca-rosado",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Briandita",
+  "slug": "briandita",
+  "ratio": 1.78
+ },
+ {
+  "nombre": "Casta",
+  "slug": "casta",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Cecilia Méliz",
+  "slug": "cecilia-meliz",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Cecilia Parra",
+  "slug": "cecilia-parra",
+  "ratio": 1.78
  },
  {
   "nombre": "David Lorenzo",
-  "slug": "david-lorenzo"
+  "slug": "david-lorenzo",
+  "ratio": 0.752
+ },
+ {
+  "nombre": "Fede Villamagna",
+  "slug": "fede-villamagna",
+  "ratio": 0.752
+ },
+ {
+  "nombre": "Gilberto",
+  "slug": "gilberto",
+  "ratio": 1.332
  },
  {
   "nombre": "Iñigo Uriarte",
-  "slug": "inigo-uriarte"
+  "slug": "inigo-uriarte",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Jacobo Baldominos",
+  "slug": "jacobo-baldominos",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Juan Ibarra",
+  "slug": "juan-ibarra",
+  "ratio": 1.776
+ },
+ {
+  "nombre": "Kat",
+  "slug": "kat",
+  "ratio": 1.78
+ },
+ {
+  "nombre": "Lazar Bukumirovic",
+  "slug": "lazar-bukumirovic",
+  "ratio": 0.752
+ },
+ {
+  "nombre": "Luis Cea",
+  "slug": "luis-cea",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Migdalia Ibarra",
+  "slug": "migdalia-ibarra",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Noah",
+  "slug": "noah",
+  "ratio": 0.752
+ },
+ {
+  "nombre": "Samu Méliz",
+  "slug": "samu-meliz",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Sandro",
+  "slug": "sandro",
+  "ratio": 1.78
+ },
+ {
+  "nombre": "Sara",
+  "slug": "sara",
+  "ratio": 0.752
+ },
+ {
+  "nombre": "Seren Méliz",
+  "slug": "seren-meliz",
+  "ratio": 1.328
+ },
+ {
+  "nombre": "Una",
+  "slug": "una",
+  "ratio": 0.752
  },
  {
   "nombre": "Víctor González",
-  "slug": "victor-gonzalez"
+  "slug": "victor-gonzalez",
+  "ratio": 1.332
+ },
+ {
+  "nombre": "Víctor Castro",
+  "slug": "victor-castro",
+  "ratio": 1.776
+ },
+ {
+  "nombre": "Yinna",
+  "slug": "yinna",
+  "ratio": 1.332
+ },
+ {
+  "nombre": "África Barranco",
+  "slug": "africa-barranco",
+  "ratio": 1.78
  }
 ]

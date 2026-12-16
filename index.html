@@ -10,9 +10,10 @@
   main{max-width:520px;margin:0 auto;padding:18px 14px 28px}
   h1{font-size:1.5rem;margin:6px 0 4px}
   p{margin:0 0 16px;font-size:.92rem;opacity:.75}
-  .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rejilla{display:flex;gap:12px;align-items:flex-start}
+  .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
   .t{display:block;text-decoration:none;color:inherit;background:#0b0b0b;border-radius:6px;padding:7px 7px 0;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-  .t img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;background:#222}
+  .t img{display:block;width:100%;height:auto;border-radius:3px;background:#222}
   .t span{display:block;color:#fdf3e7;font-size:.9rem;padding:8px 2px 9px}
 </style>
 </head>
@@ -21,36 +22,40 @@
   <h1>🎂 Dedicatorias para Indi</h1>
   <p>Toca una foto para escuchar su dedicatoria.</p>
   <div class="rejilla">
-    <a class="t" href="africa-barranco/"><img src="africa-barranco/portada.jpg" alt="África Barranco" loading="lazy"><span>África Barranco</span></a>
-    <a class="t" href="alonso-baldominos/"><img src="alonso-baldominos/portada.jpg" alt="Alonso Baldominos" loading="lazy"><span>Alonso Baldominos</span></a>
-    <a class="t" href="andrei/"><img src="andrei/portada.jpg" alt="Andrei" loading="lazy"><span>Andrei</span></a>
-    <a class="t" href="andres-fuica/"><img src="andres-fuica/portada.jpg" alt="Andrés Fuica" loading="lazy"><span>Andrés Fuica</span></a>
-    <a class="t" href="antonio/"><img src="antonio/portada.jpg" alt="Antonio" loading="lazy"><span>Antonio</span></a>
-    <a class="t" href="beltran-baldominos/"><img src="beltran-baldominos/portada.jpg" alt="Beltrán Baldominos" loading="lazy"><span>Beltrán Baldominos</span></a>
-    <a class="t" href="blanca-rosado/"><img src="blanca-rosado/portada.jpg" alt="Blanca Rosado" loading="lazy"><span>Blanca Rosado</span></a>
-    <a class="t" href="briandita/"><img src="briandita/portada.jpg" alt="Briandita" loading="lazy"><span>Briandita</span></a>
-    <a class="t" href="casta/"><img src="casta/portada.jpg" alt="Casta" loading="lazy"><span>Casta</span></a>
-    <a class="t" href="cecilia-meliz/"><img src="cecilia-meliz/portada.jpg" alt="Cecilia Méliz" loading="lazy"><span>Cecilia Méliz</span></a>
-    <a class="t" href="cecilia-parra/"><img src="cecilia-parra/portada.jpg" alt="Cecilia Parra" loading="lazy"><span>Cecilia Parra</span></a>
-    <a class="t" href="david-lorenzo/"><img src="david-lorenzo/portada.jpg" alt="David Lorenzo" loading="lazy"><span>David Lorenzo</span></a>
-    <a class="t" href="fede-villamagna/"><img src="fede-villamagna/portada.jpg" alt="Fede Villamagna" loading="lazy"><span>Fede Villamagna</span></a>
-    <a class="t" href="gilberto/"><img src="gilberto/portada.jpg" alt="Gilberto" loading="lazy"><span>Gilberto</span></a>
-    <a class="t" href="inigo-uriarte/"><img src="inigo-uriarte/portada.jpg" alt="Iñigo Uriarte" loading="lazy"><span>Iñigo Uriarte</span></a>
-    <a class="t" href="jacobo-baldominos/"><img src="jacobo-baldominos/portada.jpg" alt="Jacobo Baldominos" loading="lazy"><span>Jacobo Baldominos</span></a>
-    <a class="t" href="juan-ibarra/"><img src="juan-ibarra/portada.jpg" alt="Juan Ibarra" loading="lazy"><span>Juan Ibarra</span></a>
-    <a class="t" href="kat/"><img src="kat/portada.jpg" alt="Kat" loading="lazy"><span>Kat</span></a>
-    <a class="t" href="lazar-bukumirovic/"><img src="lazar-bukumirovic/portada.jpg" alt="Lazar Bukumirovic" loading="lazy"><span>Lazar Bukumirovic</span></a>
-    <a class="t" href="luis-cea/"><img src="luis-cea/portada.jpg" alt="Luis Cea" loading="lazy"><span>Luis Cea</span></a>
-    <a class="t" href="migdalia-ibarra/"><img src="migdalia-ibarra/portada.jpg" alt="Migdalia Ibarra" loading="lazy"><span>Migdalia Ibarra</span></a>
-    <a class="t" href="noah/"><img src="noah/portada.jpg" alt="Noah" loading="lazy"><span>Noah</span></a>
-    <a class="t" href="samu-meliz/"><img src="samu-meliz/portada.jpg" alt="Samu Méliz" loading="lazy"><span>Samu Méliz</span></a>
-    <a class="t" href="sandro/"><img src="sandro/portada.jpg" alt="Sandro" loading="lazy"><span>Sandro</span></a>
-    <a class="t" href="sara/"><img src="sara/portada.jpg" alt="Sara" loading="lazy"><span>Sara</span></a>
-    <a class="t" href="seren-meliz/"><img src="seren-meliz/portada.jpg" alt="Seren Méliz" loading="lazy"><span>Seren Méliz</span></a>
-    <a class="t" href="una/"><img src="una/portada.jpg" alt="Una" loading="lazy"><span>Una</span></a>
-    <a class="t" href="victor-castro/"><img src="victor-castro/portada.jpg" alt="Víctor Castro" loading="lazy"><span>Víctor Castro</span></a>
-    <a class="t" href="victor-gonzalez/"><img src="victor-gonzalez/portada.jpg" alt="Víctor González" loading="lazy"><span>Víctor González</span></a>
-    <a class="t" href="yinna/"><img src="yinna/portada.jpg" alt="Yinna" loading="lazy"><span>Yinna</span></a>
+    <div class="col">
+      <a class="t" href="africa-barranco/"><img src="africa-barranco/portada.jpg" alt="África Barranco" loading="lazy" width="500" height="890"><span>África Barranco</span></a>
+      <a class="t" href="andres-fuica/"><img src="andres-fuica/portada.jpg" alt="Andrés Fuica" loading="lazy" width="500" height="890"><span>Andrés Fuica</span></a>
+      <a class="t" href="beltran-baldominos/"><img src="beltran-baldominos/portada.jpg" alt="Beltrán Baldominos" loading="lazy" width="500" height="888"><span>Beltrán Baldominos</span></a>
+      <a class="t" href="briandita/"><img src="briandita/portada.jpg" alt="Briandita" loading="lazy" width="500" height="890"><span>Briandita</span></a>
+      <a class="t" href="cecilia-parra/"><img src="cecilia-parra/portada.jpg" alt="Cecilia Parra" loading="lazy" width="500" height="890"><span>Cecilia Parra</span></a>
+      <a class="t" href="fede-villamagna/"><img src="fede-villamagna/portada.jpg" alt="Fede Villamagna" loading="lazy" width="500" height="376"><span>Fede Villamagna</span></a>
+      <a class="t" href="inigo-uriarte/"><img src="inigo-uriarte/portada.jpg" alt="Iñigo Uriarte" loading="lazy" width="500" height="664"><span>Iñigo Uriarte</span></a>
+      <a class="t" href="juan-ibarra/"><img src="juan-ibarra/portada.jpg" alt="Juan Ibarra" loading="lazy" width="500" height="888"><span>Juan Ibarra</span></a>
+      <a class="t" href="lazar-bukumirovic/"><img src="lazar-bukumirovic/portada.jpg" alt="Lazar Bukumirovic" loading="lazy" width="500" height="376"><span>Lazar Bukumirovic</span></a>
+      <a class="t" href="migdalia-ibarra/"><img src="migdalia-ibarra/portada.jpg" alt="Migdalia Ibarra" loading="lazy" width="500" height="664"><span>Migdalia Ibarra</span></a>
+      <a class="t" href="samu-meliz/"><img src="samu-meliz/portada.jpg" alt="Samu Méliz" loading="lazy" width="500" height="664"><span>Samu Méliz</span></a>
+      <a class="t" href="sara/"><img src="sara/portada.jpg" alt="Sara" loading="lazy" width="500" height="376"><span>Sara</span></a>
+      <a class="t" href="seren-meliz/"><img src="seren-meliz/portada.jpg" alt="Seren Méliz" loading="lazy" width="500" height="664"><span>Seren Méliz</span></a>
+      <a class="t" href="victor-gonzalez/"><img src="victor-gonzalez/portada.jpg" alt="Víctor González" loading="lazy" width="500" height="666"><span>Víctor González</span></a>
+      <a class="t" href="yinna/"><img src="yinna/portada.jpg" alt="Yinna" loading="lazy" width="500" height="666"><span>Yinna</span></a>
+    </div>
+    <div class="col">
+      <a class="t" href="alonso-baldominos/"><img src="alonso-baldominos/portada.jpg" alt="Alonso Baldominos" loading="lazy" width="500" height="664"><span>Alonso Baldominos</span></a>
+      <a class="t" href="andrei/"><img src="andrei/portada.jpg" alt="Andrei" loading="lazy" width="500" height="664"><span>Andrei</span></a>
+      <a class="t" href="antonio/"><img src="antonio/portada.jpg" alt="Antonio" loading="lazy" width="500" height="666"><span>Antonio</span></a>
+      <a class="t" href="blanca-rosado/"><img src="blanca-rosado/portada.jpg" alt="Blanca Rosado" loading="lazy" width="500" height="664"><span>Blanca Rosado</span></a>
+      <a class="t" href="casta/"><img src="casta/portada.jpg" alt="Casta" loading="lazy" width="500" height="664"><span>Casta</span></a>
+      <a class="t" href="cecilia-meliz/"><img src="cecilia-meliz/portada.jpg" alt="Cecilia Méliz" loading="lazy" width="500" height="664"><span>Cecilia Méliz</span></a>
+      <a class="t" href="david-lorenzo/"><img src="david-lorenzo/portada.jpg" alt="David Lorenzo" loading="lazy" width="500" height="376"><span>David Lorenzo</span></a>
+      <a class="t" href="gilberto/"><img src="gilberto/portada.jpg" alt="Gilberto" loading="lazy" width="500" height="666"><span>Gilberto</span></a>
+      <a class="t" href="jacobo-baldominos/"><img src="jacobo-baldominos/portada.jpg" alt="Jacobo Baldominos" loading="lazy" width="500" height="664"><span>Jacobo Baldominos</span></a>
+      <a class="t" href="kat/"><img src="kat/portada.jpg" alt="Kat" loading="lazy" width="500" height="890"><span>Kat</span></a>
+      <a class="t" href="luis-cea/"><img src="luis-cea/portada.jpg" alt="Luis Cea" loading="lazy" width="500" height="664"><span>Luis Cea</span></a>
+      <a class="t" href="noah/"><img src="noah/portada.jpg" alt="Noah" loading="lazy" width="500" height="376"><span>Noah</span></a>
+      <a class="t" href="sandro/"><img src="sandro/portada.jpg" alt="Sandro" loading="lazy" width="500" height="890"><span>Sandro</span></a>
+      <a class="t" href="una/"><img src="una/portada.jpg" alt="Una" loading="lazy" width="500" height="376"><span>Una</span></a>
+      <a class="t" href="victor-castro/"><img src="victor-castro/portada.jpg" alt="Víctor Castro" loading="lazy" width="500" height="888"><span>Víctor Castro</span></a>
+    </div>
   </div>
 </main>
 </body>
