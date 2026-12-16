@@ -20,10 +20,6 @@
   "slug": "africa-barranco"
  },
  {
-  "nombre": "Beltrán Baldominos",
-  "slug": "beltran-baldominos"
- },
- {
   "nombre": "Blanca Rosado",
   "slug": "blanca-rosado"
  },
@@ -64,6 +60,10 @@
   "slug": "kat"
  },
  {
+  "nombre": "Lazar Bukumirovic",
+  "slug": "lazar-bukumirovic"
+ },
+ {
   "nombre": "Luis Cea",
   "slug": "luis-cea"
  },
@@ -96,19 +96,11 @@
   "slug": "una"
  },
  {
-  "nombre": "Yinna",
-  "slug": "yinna"
- },
- {
-  "nombre": "Víctor Castro 1.jpg",
-  "slug": "victor-castro-1-jpg"
- },
- {
   "nombre": "Víctor Castro",
   "slug": "victor-castro"
  },
  {
-  "nombre": "Lazar Bukumirovic",
-  "slug": "lazar-bukumirovic"
+  "nombre": "Yinna",
+  "slug": "yinna"
  }
 ]
