@@ -42,7 +42,7 @@
  {
   "nombre": "Cecilia Méliz",
   "slug": "cecilia-meliz",
-  "ratio": 1.328
+  "ratio": 1.0
  },
  {
   "nombre": "Cecilia Parra",
@@ -67,22 +67,22 @@
  {
   "nombre": "Iñigo Uriarte",
   "slug": "inigo-uriarte",
-  "ratio": 1.328
+  "ratio": 1.0
  },
  {
   "nombre": "Jacobo Baldominos",
   "slug": "jacobo-baldominos",
-  "ratio": 1.328
+  "ratio": 1.332
  },
  {
   "nombre": "Juan Ibarra",
   "slug": "juan-ibarra",
-  "ratio": 1.776
+  "ratio": 1.0
  },
  {
   "nombre": "Kat",
   "slug": "kat",
-  "ratio": 1.78
+  "ratio": 1.0
  },
  {
   "nombre": "Lazar Bukumirovic",
@@ -112,7 +112,7 @@
  {
   "nombre": "Sandro",
   "slug": "sandro",
-  "ratio": 1.78
+  "ratio": 1.0
  },
  {
   "nombre": "Sara",
@@ -122,12 +122,12 @@
  {
   "nombre": "Seren Méliz",
   "slug": "seren-meliz",
-  "ratio": 1.328
+  "ratio": 1.0
  },
  {
   "nombre": "Una",
   "slug": "una",
-  "ratio": 0.752
+  "ratio": 1.328
  },
  {
   "nombre": "Víctor González",
@@ -142,7 +142,7 @@
  {
   "nombre": "Yinna",
   "slug": "yinna",
-  "ratio": 1.332
+  "ratio": 1.336
  },
  {
   "nombre": "África Barranco",
