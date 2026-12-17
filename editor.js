@@ -18,7 +18,7 @@
     '.ed button{font:inherit;font-size:1rem;border:0;border-radius:999px;padding:11px 22px;background:#3b2a20;color:#fdf3e7;border:1px solid rgba(253,243,231,.4)}' +
     '.ed .fm{font-size:.85rem;padding:7px 14px}.ed .fm.on{background:#fdf3e7;color:#3b2a20}' +
     '.ed .si{background:#fdf3e7;color:#3b2a20;font-weight:bold}' +
-    '.ed .port{font-size:.9rem;padding:8px 16px}.ed .port.on{background:#e8b84a;color:#3b2a20;border-color:#e8b84a}' +
+    '.ed .del{font-size:.85rem;padding:8px 16px;background:transparent;color:#ff9c8f;border-color:rgba(255,156,143,.6)}.ed .del.si2{background:#c0392b;color:#fff;border-color:#c0392b}.ed .port{font-size:.9rem;padding:8px 16px}.ed .port.on{background:#e8b84a;color:#3b2a20;border-color:#e8b84a}' +
     '.toast-ed{position:fixed;left:12px;right:12px;bottom:18px;z-index:9999;background:#3b2a20;color:#fdf3e7;border-radius:14px;padding:12px 14px;font:0.9rem Georgia,serif;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}' +
     '.toast-ed textarea{width:100%;margin-top:8px;height:60px}';
   document.head.appendChild(css);
@@ -43,6 +43,22 @@
     o.src = orig;
   }
 
+  var slug0 = c.dataset.slug || '';
+  function quitaSlide(img) {
+    var sl = img.closest('.slide'); if (sl) sl.remove();
+    var pts = document.querySelectorAll('.puntos i');
+    if (pts.length) pts[pts.length - 1].remove();
+    if (c.querySelectorAll('.slide').length < 2) { var p = document.querySelector('.puntos'); if (p) p.remove(); }
+  }
+  c.querySelectorAll('.slide img').forEach(function (img) {          // fotos eliminadas en este navegador
+    if (store['@fuera:' + slug0 + '/' + img.dataset.f]) quitaSlide(img);
+  });
+  (function () {                                                     // la portada elegida va primera
+    var p = store['@portada:' + slug0]; if (!p) return;
+    var im = Array.prototype.filter.call(c.querySelectorAll('.slide img'), function (i) { return i.dataset.f === p; })[0];
+    if (im) { c.insertBefore(im.closest('.slide'), c.firstChild); c.scrollLeft = 0; }
+  })();
+
   // recortes ya guardados en este navegador
   c.querySelectorAll('.slide img').forEach(function (img) {
     var r = store[img.dataset.f];
@@ -65,7 +81,7 @@
 
   function copiar() {
     var txt = JSON.stringify(store);
-    var ok = function () { aviso('Guardado ✓ Recortes copiados: pégalos en el chat con Claude cuando termines.'); };
+    var ok = function () { aviso('Guardado ✓ Cambios copiados: pégalos en el chat con Claude cuando termines.'); };
     var mal = function () { aviso('Guardado ✓ Copia este texto y pégalo en el chat con Claude:', txt); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, mal); else mal();
   }
@@ -86,6 +102,7 @@
       '<div class="ed-caja"><img alt=""></div>' +
       '<div class="ed-fmt"></div>' +
       '<button class="port"></button>' +
+      '<button class="del"></button>' +
       '<div class="ed-bot"><button class="no">Cancelar</button><button class="si">Guardar</button></div>';
     document.body.appendChild(el);
     var caja = el.querySelector('.ed-caja'), im = caja.querySelector('img');
@@ -97,9 +114,21 @@
     var actual = store[claveP] !== undefined ? store[claveP] : (c.dataset.portada || '');
     var esPortada = actual === nombre, eraPortada = esPortada;
     var bp = el.querySelector('.port');
-    function pintaP() { bp.classList.toggle('on', esPortada); bp.textContent = esPortada ? '★ Esta es la foto de portada' : '☆ Poner como foto de portada'; }
+    function pintaP() { bp.classList.toggle('on', esPortada); bp.textContent = esPortada ? '★ Es la primera foto y la portada' : '☆ Poner como primera foto y portada'; }
     bp.onclick = function () { esPortada = !esPortada; pintaP(); };
     pintaP();
+    var bd = el.querySelector('.del'), quedan = c.querySelectorAll('.slide').length, seguro = false;
+    bd.textContent = '🗑 Eliminar esta foto';
+    if (quedan < 2) { bd.disabled = true; bd.style.opacity = '.35'; bd.textContent = '🗑 (es la única foto)'; }
+    bd.onclick = function () {
+      if (!seguro) { seguro = true; bd.classList.add('si2'); bd.textContent = '¿Seguro? Toca otra vez para eliminarla'; setTimeout(function () { seguro = false; bd.classList.remove('si2'); bd.textContent = '🗑 Eliminar esta foto'; }, 4000); return; }
+      store['@fuera:' + slug0 + '/' + nombre] = 1;
+      if (eraPortada) store[claveP] = '';
+      try { localStorage.setItem(CLAVE, JSON.stringify(store)); } catch (er) {}
+      quitaSlide(img);
+      el.remove();
+      copiar();
+    };
 
     function poner(ar, btn) {
       fm.querySelectorAll('.fm').forEach(function (b) { b.classList.toggle('on', b === btn); });
@@ -168,6 +197,7 @@
       if (esPortada) store[claveP] = nombre; else if (eraPortada) store[claveP] = '';
       try { localStorage.setItem(CLAVE, JSON.stringify(store)); } catch (e) {}
       aplicar(img, r);
+      if (esPortada) { c.insertBefore(img.closest('.slide'), c.firstChild); c.scrollLeft = 0; }
       el.remove();
       copiar();
     };
