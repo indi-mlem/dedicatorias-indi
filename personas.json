@@ -12,6 +12,12 @@
   "v": "3bc3961d"
  },
  {
+  "nombre": "Adrián Baldominos",
+  "slug": "adrian-baldominos",
+  "ratio": 1.332,
+  "v": "1cddefaf"
+ },
+ {
   "nombre": "Alonso Baldominos",
   "slug": "alonso-baldominos",
   "ratio": 1.328,
@@ -174,6 +180,12 @@
   "v": "ebc019bd"
  },
  {
+  "nombre": "León",
+  "slug": "leon",
+  "ratio": 1.776,
+  "v": "9bee5b50"
+ },
+ {
   "nombre": "Lucía",
   "slug": "lucia",
   "ratio": 0.752,
@@ -200,8 +212,8 @@
  {
   "nombre": "Mari Carmen Escribano (yaya)",
   "slug": "mari-carmen-escribano-yaya",
-  "ratio": 0.752,
-  "v": "8cec4a55"
+  "ratio": 1.332,
+  "v": "72d0602d"
  },
  {
   "nombre": "Matilde",
@@ -214,6 +226,12 @@
   "slug": "migdalia-ibarra",
   "ratio": 1.332,
   "v": "dbb7846a"
+ },
+ {
+  "nombre": "Moni",
+  "slug": "moni",
+  "ratio": 1.332,
+  "v": "57aa3b7a"
  },
  {
   "nombre": "Mónica Baldominos",
@@ -246,10 +264,16 @@
   "v": "ef0b73ef"
  },
  {
+  "nombre": "Prima Candela",
+  "slug": "prima-candela",
+  "ratio": 1.328,
+  "v": "9821a80f"
+ },
+ {
   "nombre": "Prima María",
   "slug": "prima-maria",
   "ratio": 1.332,
-  "v": "20fc4691"
+  "v": "57aa3b7a"
  },
  {
   "nombre": "Primo Jaime",
@@ -322,6 +346,12 @@
   "slug": "tios-juan-claudio-y-yolanda",
   "ratio": 0.752,
   "v": "a8678599"
+ },
+ {
+  "nombre": "Tía Lau",
+  "slug": "tia-lau",
+  "ratio": 0.752,
+  "v": "d46de890"
  },
  {
   "nombre": "Una",
