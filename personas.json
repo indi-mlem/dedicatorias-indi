@@ -150,10 +150,22 @@
   "v": "7f3d2e21"
  },
  {
+  "nombre": "Luis Felipe Méliz",
+  "slug": "luis-felipe-meliz",
+  "ratio": 0.752,
+  "v": "63343878"
+ },
+ {
   "nombre": "Mari Carmen (Madrina)",
   "slug": "mari-carmen-madrina",
   "ratio": 1.328,
   "v": "f2bddf0e"
+ },
+ {
+  "nombre": "Mari Carmen Escribano (yaya)",
+  "slug": "mari-carmen-escribano-yaya",
+  "ratio": 0.752,
+  "v": "8cec4a55"
  },
  {
   "nombre": "Migdalia Ibarra",
@@ -196,6 +208,12 @@
   "slug": "seren-meliz",
   "ratio": 1.0,
   "v": "5dadaa8c"
+ },
+ {
+  "nombre": "Tía Mamen",
+  "slug": "tia-mamen",
+  "ratio": 1.328,
+  "v": "6944a483"
  },
  {
   "nombre": "Tío Rober",
