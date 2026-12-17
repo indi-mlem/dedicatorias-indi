@@ -24,6 +24,18 @@
   "v": "46a95fdf"
  },
  {
+  "nombre": "Aurene",
+  "slug": "aurene",
+  "ratio": 1.328,
+  "v": "f3c0da60"
+ },
+ {
+  "nombre": "Bastet",
+  "slug": "bastet",
+  "ratio": 1.332,
+  "v": "3d802be6"
+ },
+ {
   "nombre": "Beltrán Baldominos",
   "slug": "beltran-baldominos",
   "ratio": 1.776,
@@ -72,6 +84,12 @@
   "v": "50cd0b37"
  },
  {
+  "nombre": "Eli",
+  "slug": "eli",
+  "ratio": 1.332,
+  "v": "8a4c2835"
+ },
+ {
   "nombre": "Fede Villamagna",
   "slug": "fede-villamagna",
   "ratio": 0.752,
@@ -90,10 +108,22 @@
   "v": "88e973a6"
  },
  {
+  "nombre": "Iván",
+  "slug": "ivan",
+  "ratio": 1.332,
+  "v": "bea5517c"
+ },
+ {
   "nombre": "Jacobo Baldominos",
   "slug": "jacobo-baldominos",
   "ratio": 1.332,
   "v": "7006d858"
+ },
+ {
+  "nombre": "Jana",
+  "slug": "jana",
+  "ratio": 1.332,
+  "v": "868a43be"
  },
  {
   "nombre": "Juan Ibarra",
@@ -132,6 +162,12 @@
   "v": "dbb7846a"
  },
  {
+  "nombre": "Nilo",
+  "slug": "nilo",
+  "ratio": 1.776,
+  "v": "8d12a271"
+ },
+ {
   "nombre": "Noah",
   "slug": "noah",
   "ratio": 0.752,
@@ -160,6 +196,18 @@
   "slug": "seren-meliz",
   "ratio": 1.0,
   "v": "5dadaa8c"
+ },
+ {
+  "nombre": "Tío Rober",
+  "slug": "tio-rober",
+  "ratio": 1.332,
+  "v": "886eed4a"
+ },
+ {
+  "nombre": "Tío Vicen",
+  "slug": "tio-vicen",
+  "ratio": 1.328,
+  "v": "e40d06fb"
  },
  {
   "nombre": "Una",
