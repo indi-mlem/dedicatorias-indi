@@ -1,5 +1,17 @@
 [
  {
+  "nombre": "IMG20220603130024",
+  "slug": "img20220603130024",
+  "ratio": 1.332,
+  "v": "9b97cf44"
+ },
+ {
+  "nombre": "Abuela Claudia",
+  "slug": "abuela-claudia",
+  "ratio": 1.332,
+  "v": "cd41f3e9"
+ },
+ {
   "nombre": "Alonso Baldominos",
   "slug": "alonso-baldominos",
   "ratio": 1.328,
@@ -34,6 +46,12 @@
   "slug": "bastet",
   "ratio": 1.332,
   "v": "3d802be6"
+ },
+ {
+  "nombre": "Beltrán Abánades",
+  "slug": "beltran-abanades",
+  "ratio": 1.328,
+  "v": "7639e27d"
  },
  {
   "nombre": "Beltrán Baldominos",
@@ -96,6 +114,12 @@
   "v": "15473076"
  },
  {
+  "nombre": "Gabriel Abánades",
+  "slug": "gabriel-abanades",
+  "ratio": 1.332,
+  "v": "6bfc3289"
+ },
+ {
   "nombre": "Gilberto",
   "slug": "gilberto",
   "ratio": 1.336,
@@ -106,6 +130,12 @@
   "slug": "inigo-uriarte",
   "ratio": 1.0,
   "v": "88e973a6"
+ },
+ {
+  "nombre": "Irene Abánades",
+  "slug": "irene-abanades",
+  "ratio": 1.332,
+  "v": "13ef9b43"
  },
  {
   "nombre": "Iván",
@@ -144,6 +174,12 @@
   "v": "50b9adf6"
  },
  {
+  "nombre": "Lucía",
+  "slug": "lucia",
+  "ratio": 0.564,
+  "v": "f40f3130"
+ },
+ {
   "nombre": "Luis Cea",
   "slug": "luis-cea",
   "ratio": 1.328,
@@ -168,10 +204,34 @@
   "v": "8cec4a55"
  },
  {
+  "nombre": "Matilde",
+  "slug": "matilde",
+  "ratio": 1.328,
+  "v": "0a843fb7"
+ },
+ {
   "nombre": "Migdalia Ibarra",
   "slug": "migdalia-ibarra",
   "ratio": 1.332,
   "v": "dbb7846a"
+ },
+ {
+  "nombre": "Mónica Baldominos",
+  "slug": "monica-baldominos",
+  "ratio": 1.332,
+  "v": "f4050ac2"
+ },
+ {
+  "nombre": "Nadia y Rafael (conjunto)",
+  "slug": "nadia-y-rafael-conjunto",
+  "ratio": 1.776,
+  "v": "c9f2783a"
+ },
+ {
+  "nombre": "Naza",
+  "slug": "naza",
+  "ratio": 1.332,
+  "v": "15c0094a"
  },
  {
   "nombre": "Nilo",
@@ -184,6 +244,18 @@
   "slug": "noah",
   "ratio": 0.752,
   "v": "ef0b73ef"
+ },
+ {
+  "nombre": "Prima María",
+  "slug": "prima-maria",
+  "ratio": 1.332,
+  "v": "b850551e"
+ },
+ {
+  "nombre": "Primo Jaime",
+  "slug": "primo-jaime",
+  "ratio": 0.564,
+  "v": "71169595"
  },
  {
   "nombre": "Samu Méliz",
@@ -216,6 +288,24 @@
   "v": "6944a483"
  },
  {
+  "nombre": "Tía Sheila",
+  "slug": "tia-sheila",
+  "ratio": 1.78,
+  "v": "be8e5985"
+ },
+ {
+  "nombre": "Tío Alberto Alcázar",
+  "slug": "tio-alberto-alcazar",
+  "ratio": 0.752,
+  "v": "06eb224f"
+ },
+ {
+  "nombre": "Tío Miki y Tía Nuria (conjunto)",
+  "slug": "tio-miki-y-tia-nuria-conjunto",
+  "ratio": 0.564,
+  "v": "7c247ed2"
+ },
+ {
   "nombre": "Tío Rober",
   "slug": "tio-rober",
   "ratio": 1.332,
@@ -226,6 +316,12 @@
   "slug": "tio-vicen",
   "ratio": 1.328,
   "v": "e40d06fb"
+ },
+ {
+  "nombre": "Tíos Juan Claudio y Yolanda",
+  "slug": "tios-juan-claudio-y-yolanda",
+  "ratio": 0.752,
+  "v": "cb2b6ce0"
  },
  {
   "nombre": "Una",
@@ -244,6 +340,12 @@
   "slug": "victor-castro",
   "ratio": 1.0,
   "v": "654e1eb8"
+ },
+ {
+  "nombre": "Yayo Vicente",
+  "slug": "yayo-vicente",
+  "ratio": 0.752,
+  "v": "1f175709"
  },
  {
   "nombre": "Yinna",
