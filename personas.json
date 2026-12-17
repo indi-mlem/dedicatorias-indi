@@ -8,8 +8,8 @@
  {
   "nombre": "Abuela Claudia",
   "slug": "abuela-claudia",
-  "ratio": 1.332,
-  "v": "cd41f3e9"
+  "ratio": 1.328,
+  "v": "3bc3961d"
  },
  {
   "nombre": "Alonso Baldominos",
@@ -21,7 +21,7 @@
   "nombre": "Andrei",
   "slug": "andrei",
   "ratio": 1.328,
-  "v": "fb67cece"
+  "v": "393bab6d"
  },
  {
   "nombre": "Andrés Fuica",
@@ -38,14 +38,14 @@
  {
   "nombre": "Aurene",
   "slug": "aurene",
-  "ratio": 1.328,
-  "v": "f3c0da60"
+  "ratio": 1.0,
+  "v": "d01baf9a"
  },
  {
   "nombre": "Bastet",
   "slug": "bastet",
-  "ratio": 1.332,
-  "v": "3d802be6"
+  "ratio": 1.0,
+  "v": "3ea3657e"
  },
  {
   "nombre": "Beltrán Abánades",
@@ -62,8 +62,8 @@
  {
   "nombre": "Benja García",
   "slug": "benja-garcia",
-  "ratio": 0.564,
-  "v": "83192ed3"
+  "ratio": 0.748,
+  "v": "b039dcdb"
  },
  {
   "nombre": "Blanca Rosado",
@@ -80,8 +80,8 @@
  {
   "nombre": "Casta",
   "slug": "casta",
-  "ratio": 1.328,
-  "v": "0939e064"
+  "ratio": 1.0,
+  "v": "db94558c"
  },
  {
   "nombre": "Cecilia Méliz",
@@ -267,7 +267,7 @@
   "nombre": "Sandro",
   "slug": "sandro",
   "ratio": 1.0,
-  "v": "97a7a165"
+  "v": "1ef2f417"
  },
  {
   "nombre": "Sara",
@@ -332,8 +332,8 @@
  {
   "nombre": "Víctor González",
   "slug": "victor-gonzalez",
-  "ratio": 1.332,
-  "v": "b0f82071"
+  "ratio": 1.0,
+  "v": "4078b740"
  },
  {
   "nombre": "Víctor Castro",
@@ -351,7 +351,7 @@
   "nombre": "Yinna",
   "slug": "yinna",
   "ratio": 1.336,
-  "v": "01b25dc1"
+  "v": "3ca701e4"
  },
  {
   "nombre": "África Barranco",
