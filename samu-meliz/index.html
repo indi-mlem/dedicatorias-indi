@@ -24,6 +24,12 @@
   h1{font-size:1.35rem;margin:6px 0 2px}
   p{margin:0 0 10px;font-size:.92rem;opacity:.75}
   audio{width:100%}
+  .carta{margin:18px 0 6px;opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+  .carta.ver{opacity:1;transform:none}
+  .carta[hidden]{display:none}
+  .carta h2{font-size:1.1rem;margin:0 0 10px}
+  .carta .papel{display:block;background:#fff;border-radius:6px;padding:8px;box-shadow:0 8px 22px rgba(59,42,32,.28)}
+  .carta img{display:block;width:100%;height:auto;border-radius:3px}
 </style>
 </head>
 <body>
@@ -40,6 +46,7 @@
   <h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Una dedicatoria de Samu Méliz. Su audio estará disponible muy pronto.</p>
 
+
 </main>
 <script>
 (function(){
@@ -53,6 +60,8 @@
     setTimeout(function(){if(tocado)return;c.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){if(!tocado)c.scrollTo({left:0,behavior:'smooth'});},550);},900);
     marca();
   }
+  var aud=document.getElementById('aud'),carta=document.getElementById('carta');
+  if(aud&&carta)aud.addEventListener('ended',function(){carta.hidden=false;setTimeout(function(){carta.classList.add('ver');carta.scrollIntoView({behavior:'smooth',block:'start'});},60);});
   if('mediaSession' in navigator){
     navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Samu Méliz',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpg'}]});
   }
