@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una dedicatoria de Marcos Rodríguez</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100svh;display:flex;justify-content:center;align-items:flex-start;background:#fdf3e7;font-family:Georgia,serif;color:#3b2a20;text-align:center}
+  main{padding:10px 14px 14px;max-width:420px;width:100%}
+  .carrusel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;height:min(55svh,calc((100vw - 28px)*1.25),500px);touch-action:pan-x;background:#0b0b0b;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+  .carrusel::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;scroll-snap-align:center;overflow:hidden;padding:30px 12px;display:flex;align-items:center;justify-content:center}
+  .slide::before,.slide::after{content:"";position:absolute;left:0;right:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='30'%3E%3Crect x='5' y='9' width='12' height='12' rx='3' fill='%23fdf3e7'/%3E%3C/svg%3E") repeat-x center}
+  .slide::before{top:0}
+  .slide::after{bottom:0}
+  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;display:block}
+  .puntos{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}
+  .puntos i{width:8px;height:8px;border-radius:50%;background:#3b2a20;opacity:.25;transition:opacity .2s,transform .2s;cursor:pointer}
+  .puntos i.on{opacity:.85;transform:scale(1.25)}
+  .todas{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#3b2a20;color:#fdf3e7;font-size:.85rem;text-decoration:none;font-family:Georgia,serif}
+  main>.fila{text-align:left}
+  h1{font-size:1.35rem;margin:6px 0 2px}
+  p{margin:0 0 10px;font-size:.92rem;opacity:.75}
+  audio{width:100%}
+  .carta{margin:30px 6px 16px;position:relative;filter:drop-shadow(0 12px 14px rgba(59,42,32,.28))}
+  .carta[hidden]{display:none}
+  @keyframes giro{from{background-position:0 0,0 0,0 0}to{background-position:0 0,0 -36px,0 0}}
+  @keyframes rebote{0%{transform:translateY(0)}32%{transform:translateY(9px)}62%{transform:translateY(-3px)}82%{transform:translateY(2px)}100%{transform:none}}
+  .rodillo{position:relative;z-index:4;height:22px;margin:0 -12px;border-radius:11px;background-color:#b98749;
+    background-image:linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.12) 17%,rgba(255,236,190,.5) 36%,rgba(255,255,255,0) 52%,rgba(0,0,0,.22) 76%,rgba(0,0,0,.62) 100%),repeating-linear-gradient(180deg,rgba(70,36,8,.34) 0 1.4px,transparent 1.4px 6px),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 3px,transparent 3px 13px);
+    box-shadow:0 6px 10px rgba(40,22,6,.35)}
+  .rodillo::before,.rodillo::after{content:"";position:absolute;top:-6px;width:24px;height:34px;border-radius:46%;background:radial-gradient(ellipse at 36% 28%,#fff0b8 0%,#e0b050 30%,#a8761f 62%,#5c3a0c 100%);box-shadow:0 3px 5px rgba(0,0,0,.4),inset 0 -3px 5px rgba(60,30,0,.45)}
+  .rodillo::before{left:-15px}
+  .rodillo::after{right:-15px}
+  .enrollado{position:relative;z-index:2;height:30px;margin:-6px 3px -6px;border-radius:8px;overflow:hidden;background-color:#efdcae;
+    background-image:linear-gradient(180deg,rgba(60,30,5,.55) 0%,rgba(60,30,5,.1) 22%,rgba(255,250,225,.55) 45%,rgba(255,250,225,0) 60%,rgba(70,38,8,.35) 100%),repeating-linear-gradient(90deg,rgba(120,80,30,.10) 0 2px,transparent 2px 9px);
+    transition:height 1.25s cubic-bezier(.5,0,.2,1) .15s,margin 1.25s cubic-bezier(.5,0,.2,1) .15s,opacity .8s ease .55s}
+  .enrollado::before,.enrollado::after{content:"";position:absolute;top:0;bottom:0;width:9px;background:repeating-linear-gradient(180deg,rgba(110,70,25,.55) 0 1px,rgba(255,244,210,.0) 1px 4px)}
+  .enrollado::before{left:0}
+  .enrollado::after{right:0}
+  .carta.ver .enrollado{height:0;margin:0 3px;opacity:0}
+  .desplegable{display:grid;grid-template-rows:0fr;transition:grid-template-rows 3.4s cubic-bezier(.5,.02,.25,1) .55s}
+  .carta.ver .desplegable{grid-template-rows:1fr}
+  .desplegable>div{position:relative;overflow:hidden;min-height:0;margin:0 7px}
+  .desplegable>div::before,.desplegable>div::after{content:"";position:absolute;left:0;right:0;z-index:3;pointer-events:none}
+  .desplegable>div::before{top:0;height:22px;background:linear-gradient(rgba(60,32,6,.45),rgba(60,32,6,0))}
+  .desplegable>div::after{bottom:0;height:46px;background:linear-gradient(rgba(60,32,6,0),rgba(60,32,6,.18) 55%,rgba(60,32,6,.5))}
+  .hoja{position:relative;padding:22px 16px 34px;background-color:#f2e2ba;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .36 0 0 0 0 .22 0 0 0 0 .07 0 0 0 .20 0'/></filter><rect width='260' height='260' filter='url(%23n)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='520'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='.008' numOctaves='3' seed='11'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .34 0 0 0 0 .10 0 0 0 .95 -.28'/></filter><rect width='520' height='520' filter='url(%23m)'/></svg>");
+    box-shadow:inset 0 0 38px rgba(120,76,26,.55),inset 0 0 7px rgba(90,52,16,.55)}
+  .hoja a{display:block}
+  .hoja img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:0;transition:opacity 1.6s ease 1.2s}
+  .carta.ver .hoja img{opacity:1}
+  .carta.ver .rodillo{animation:giro 3.4s cubic-bezier(.5,.02,.25,1) .55s both}
+  .carta.ver .rodillo.b{animation:giro 3.4s cubic-bezier(.5,.02,.25,1) .55s both,rebote .8s ease-out 3.95s both}
+  .cinta{position:absolute;z-index:5;left:50%;top:-10px;width:28px;height:84px;margin-left:-14px;background:linear-gradient(90deg,#5c121a,#a8283a 38%,#c13a4c 52%,#781a26);box-shadow:0 4px 8px rgba(0,0,0,.4);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);transition:transform 1.5s cubic-bezier(.55,0,.9,.55) .1s,opacity 1s ease .7s}
+  .carta.ver .cinta{transform:translate(70px,260px) rotate(38deg);opacity:0}
+  .sello{position:absolute;z-index:6;left:50%;top:18px;width:38px;height:38px;margin-left:-19px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ef7480 0%,#b52a39 42%,#7a1522 78%,#4d0b14);box-shadow:0 3px 6px rgba(0,0,0,.45),inset 0 -3px 5px rgba(60,5,12,.5);transition:transform 1.4s cubic-bezier(.55,0,.95,.5) .05s,opacity .9s ease .55s;display:flex;align-items:center;justify-content:center;color:rgba(80,8,18,.75);font:700 17px Georgia,serif;text-shadow:0 1px 0 rgba(255,150,160,.45)}
+  .sello::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(70,6,16,.45)}
+  .sello.a{clip-path:inset(0 50% 0 0)}
+  .sello.b{clip-path:inset(0 0 0 50%)}
+  .carta.ver .sello.a{transform:translate(-34px,300px) rotate(-62deg);opacity:0}
+  .carta.ver .sello.b{transform:translate(30px,330px) rotate(70deg);opacity:0}
+  @media (prefers-reduced-motion:reduce){.enrollado,.desplegable,.hoja img,.cinta,.sello{transition:none}.carta.ver .rodillo,.carta.ver .rodillo.b{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="fila"><a class="todas" href="../">← Todas las dedicatorias</a></div>
+  <div class="marco">
+    <div class="carrusel" id="c" data-slug="marcos-rodriguez" data-portada="Captura de pantalla 2026-12-17 a las 20.40.49.png">
+      <div class="slide"><img src="foto1.png?v=71e2c251" data-f="Captura de pantalla 2026-12-17 a las 20.40.49.png" alt="Foto de Marcos Rodríguez" decoding="async"></div>
+    </div>
+  </div>
+
+  <h1>🎂 Feliz cumpleaños, Indi</h1>
+  <p>Soy Marcos Rodríguez, y esta es mi dedicatoria. Su audio estará disponible muy pronto.</p>
+
+
+</main>
+<script>
+(function(){
+  var c=document.getElementById('c'),pts=document.querySelectorAll('.puntos i'),n=pts.length;
+  function actual(){return Math.round(c.scrollLeft/c.clientWidth);}
+  function marca(){var k=actual();pts.forEach(function(p,j){p.classList.toggle('on',j===k)});}
+  if(n>1){
+    c.addEventListener('scroll',marca,{passive:true});
+    pts.forEach(function(p,j){p.addEventListener('click',function(){c.scrollTo({left:j*c.clientWidth,behavior:'smooth'});});});
+    var tocado=false;['touchstart','mousedown','wheel'].forEach(function(e){c.addEventListener(e,function(){tocado=true;},{passive:true,once:true});});
+    setTimeout(function(){if(tocado)return;c.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){if(!tocado)c.scrollTo({left:0,behavior:'smooth'});},550);},900);
+    marca();
+  }
+  var aud=document.getElementById('aud'),carta=document.getElementById('carta');
+  var usuario=false;['touchstart','wheel','mousedown'].forEach(function(e){window.addEventListener(e,function(){usuario=true;},{passive:true});});
+  function sigue(t0){
+    var rb=carta.querySelector('.rodillo.b'),rt=carta.querySelector('.rodillo.t');
+    (function paso(){
+      if(performance.now()-t0>4800||usuario)return;
+      var b=rb.getBoundingClientRect(),t=rt.getBoundingClientRect(),dy=b.bottom-(window.innerHeight-18);
+      if(dy>0)window.scrollBy(0,Math.min(dy,Math.max(0,t.top-10)));
+      requestAnimationFrame(paso);
+    })();
+  }
+  function abre(){carta.hidden=false;usuario=false;carta.scrollIntoView({block:'center'});setTimeout(function(){carta.classList.add('ver');sigue(performance.now());},80);}
+  if(aud&&carta)aud.addEventListener('ended',abre);
+  if(!aud&&carta){
+    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();usuario=false;setTimeout(function(){carta.classList.add('ver');sigue(performance.now());},500);}},{threshold:.6});io.observe(carta);}
+    else carta.classList.add('ver');
+  }
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Marcos Rodríguez',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.png'}]});
+  }
+})();
+</script>
+<script src="../editor.js"></script>
+</body>
+</html>
