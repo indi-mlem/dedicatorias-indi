@@ -30,6 +30,12 @@
   "v": "8b082b7f"
  },
  {
+  "nombre": "Benja García",
+  "slug": "benja-garcia",
+  "ratio": 0.564,
+  "v": "83192ed3"
+ },
+ {
   "nombre": "Blanca Rosado",
   "slug": "blanca-rosado",
   "ratio": 1.328,
@@ -112,6 +118,12 @@
   "slug": "luis-cea",
   "ratio": 1.328,
   "v": "7f3d2e21"
+ },
+ {
+  "nombre": "Mari Carmen (Madrina)",
+  "slug": "mari-carmen-madrina",
+  "ratio": 1.328,
+  "v": "f2bddf0e"
  },
  {
   "nombre": "Migdalia Ibarra",
