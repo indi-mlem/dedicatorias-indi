@@ -565,11 +565,11 @@
     .valle .desplegable,.valle .enrollado{margin:0 9%;background:${papelFondo};border-radius:0;box-shadow:inset 1px 0 #80562d,inset -1px 0 #80562d}
     .valle .enrollado{height:46px;height:12cqw;transition:height .72s ease .18s}
     .valle.ver .enrollado{height:0;margin:0 9%}
-    .valle .hoja{background:transparent;padding:16% 4.1% 25%;isolation:isolate}
+    .valle .hoja{background:transparent;padding:16% 4.1% 25%;mix-blend-mode:multiply}
     .valle .hoja::before{inset:0 2.2%;width:auto;border-left:1px solid #ab783c90;border-right:1px solid #ab783c90;outline:1px dotted #b77c354a;outline-offset:2px}
     .valle .hoja::after{inset:0;background:${url(textura)} repeat;mix-blend-mode:multiply;z-index:2}
     .valle .hoja a{mix-blend-mode:multiply}
-    .valle .hoja img{transition:opacity .7s ease .6s}
+    .valle .hoja img:not([style]){filter:contrast(1.09)}.valle .hoja img{transition:opacity .7s ease .6s}
     .valle .desplegable::before,.valle .desplegable::after{height:12px}
     .valle .boton{width:100%;height:auto;aspect-ratio:400/92;top:0;left:0;margin:0;opacity:1;transform-origin:50% 35%;filter:drop-shadow(0 3px 2px #4e291d59);transition:transform .7s ease .25s,opacity .45s ease .42s}
     .valle .boton::before{inset:0;background-image:${url(sello)}}
