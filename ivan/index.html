@@ -53,6 +53,10 @@
   .hoja a{display:block;position:relative;z-index:1}
   .hoja img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease 1.3s}
   .carta.ver .hoja img{opacity:1}
+  #carta-ampliada{display:none}
+  #carta-ampliada:target{display:flex;position:fixed;inset:0;z-index:100;background:white;overflow:auto;cursor:zoom-out}
+  #carta-ampliada img{display:block;width:100%;height:auto;margin:auto;flex:none}
+  body:has(#carta-ampliada:target){overflow:hidden}
   .cinta{position:absolute;z-index:6;left:50%;top:-10px;width:30px;height:86px;margin-left:-15px;
     background:radial-gradient(circle,rgba(255,255,255,.9) 0 2.3px,transparent 2.8px) 0 0/14px 14px,linear-gradient(90deg,#b73a28,#e0614a 45%,#c44632);
     box-shadow:0 4px 8px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);transition:transform 1.5s cubic-bezier(.55,0,.9,.55) .1s,opacity 1s ease .7s}
@@ -89,10 +93,11 @@
   <section class="carta" id="carta">
     <div class="rodillo t"></div>
     <div class="enrollado"></div>
-    <div class="desplegable"><div class="hoja"><a href="carta.jpg?v=0224c681"><img src="carta.jpg?v=0224c681" alt="Dedicatoria escrita a mano por Iván"></a></div></div>
+    <div class="desplegable"><div class="hoja"><a href="#carta-ampliada"><img src="carta.jpg?v=0224c681" style="filter:invert(1) contrast(1.13)" alt="Dedicatoria escrita a mano por Iván"></a></div></div>
     <div class="rodillo b"></div>
     <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
   </section>
+  <a id="carta-ampliada" href="#carta" aria-label="Volver a la dedicatoria"><img src="carta.jpg?v=0224c681" style="filter:invert(1) contrast(1.13)" alt="Carta de Iván ampliada"></a>
 </main>
 <script>
 (function(){
