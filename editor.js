@@ -470,7 +470,8 @@
 /* El valle de Indi. Ilustraciones vectoriales, sin peticiones externas. */
 (function pergamino(){
   const carta=document.querySelector('#carta'), hoja=carta?.querySelector('.hoja');
-  if(!hoja || carta.classList.contains('valle'))return;
+  const audio=document.getElementById('aud');
+  if((!hoja&&!audio)||carta?.classList.contains('valle'))return;
   const tinta='#503921', oro='#e1aa46', miel='#b1772e', pino='#38564b';
   let semilla=43;
   function azar(){semilla=(semilla*16807)%2147483647;return semilla/2147483647;}
@@ -515,9 +516,6 @@
       +path('M-5-14Q6-19 12-36Q17-23 30-13L24-13Q16-18 12-26Q5-15-5-14Z','#a04a2d',tinta,1.3)
       +path('M4 0V-8A4 4 0 0 1 12-8V0Z',pino)+punto(19,-8,3.8,'#ffb631',tinta,1.2)+path('M16-8H22M19-11V-5M17-35C7-41 28-43 18-51','none',miel,.8));
   }
-  function hongo(x,y,a,k){
-    return grupo(x,y,a,k,path('M-4 0Q0-8-2-15L2-15Q2-6 5 0Z','#fceaba')+path('M-12-12Q-10-22 0-24Q8-25 12-13Q5-8-12-12Z','#bb4930',tinta,1.2)+punto(-4,-18,1.9,'#ffebb2')+punto(3,-20,1.4,'#ffebb2')+punto(6,-15,1.6,'#ffebb2')+path('M-9-12Q0-14 10-12','none','#ffe6ab',1.1));
-  }
   function pie(){
     const fondo=punto(202,37,18,'#f3c468','#ac7528',.8)+serie(21,i=>grupo(202,37,i*16,1,path('M0-21v-'+(i%2?3:6),'none',miel,.8)))
       +path('M68 62L102 41L117 48L149 20L178 46L197 39L213 48L252 16L279 42L294 36L333 63Z','#b1b396','#756347')
@@ -529,7 +527,7 @@
       +path('M203 52Q157 61 203 65T199 86H239Q258 70 206 63Q166 60 203 52','#f9dc91','#86582c',.85)
       +path('M101 26q6-3 10 2q3-6 9-6M278 15q5-2 7 2q4-6 8-5M301 25q4-2 6 1q2-4 6-4','none',tinta,1.15);
     const bosque=ambos(abeto(61,74,1.21)+abeto(81,66,.84)+abeto(45,76,.8)+abeto(94,71,.52)
-      +hojaVerde(39,77,-48,1.45,pino)+hojaVerde(41,76,15,1.42,'#879349')+hongo(26,79,-12,.95)+hongo(42,82,15,.63)+estrella(38,39,.63)+estrella(76,20,.7));
+      +hojaVerde(39,77,-48,1.45,pino)+hojaVerde(41,76,15,1.42,'#879349')+hojaVerde(30,81,-69,.97,'#64754b')+estrella(23,54,.43)+estrella(38,39,.63)+estrella(76,20,.7));
     return fondo+casita(121,64,.78)+casita(141,66,.56)+abeto(165,64,.6)+abeto(245,60,.75)+abeto(269,63,.6)+casita(280,63,.66)+bosque
       +serie(42,i=>{let x=i<21?53+azar()*125:239+azar()*110;return punto(x,68+azar()*10,azar()*1.25+.4,i%4?'#ffe3a2':'#aa4524');})
       +'<g transform="translate(0 114) scale(1 -1)">'+papel()+'</g>';
@@ -538,8 +536,12 @@
     const cinta=path('M181 3Q196 0 217 3L218 83L200 72L181 86Z','#31554b',tinta,1.7)
       +path('M185 6L185 78L199 68L214 76V6','none','#edc46f',1.3);
     return cinta+grupo(200,40,-9,1,
-      path('M-25-3Q-27-12-19-16C-17-25-10-21-5-25Q1-29 10-24Q24-24 23-11Q31-3 25 6Q26 20 13 22Q4 29-8 25Q-22 26-23 13Q-30 6-25-3Z','url(#cera)','#61291d',1.6)+punto(0,0,20,'#99312b','#f29464',1.3)+punto(0,0,17,'none','#692323',1.2)
-      +path('M-9 12Q-2 2 7-11M-3 4Q-14 3-10-8Q-4-4-3 4M1-2Q-4-8 8-14Q10-6 1-2M-2 6Q4-2 13 0Q7 9-2 6Z','#efc268','#ffd283',1.4)+punto(-12,7,1.2,oro));
+      path('M-25-3Q-27-12-19-16C-17-25-10-21-5-25Q1-29 10-24Q24-24 23-11Q31-3 25 6Q26 20 13 22Q4 29-8 25Q-22 26-23 13Q-30 6-25-3Z','url(#cera)','#61291d',1.6)+punto(0,0,20,'#d9563d','#f29464',1.3)+punto(0,0,17,'none','#692323',1.2)
+      +grupo(0,0,9,1,
+        path('M-9-8L-10-15L-5-11Q-2-12 1-11L6-15L5-8Q8-3 2 0C3 3 8 4 7 11Q5 14-9 12Q-10 11-7 10Q-9 6-5 0Q-11-2-9-8Z','#151418','#151418',.8)
+        +path('M4 11C16 12 16 0 12-1Q9-2 9 2','none','#151418',2.45)
+        +path('M-8-4L-13-5M-8-3L-13-2M4-4L9-6M4-3L9-3','none','#151418',.78)
+        +estrella(11,-9,.45)+punto(-12,5,1.1,'#ffdb85')));
   }
   function dibujo(alto,contenido){
     return `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="${alto}" viewBox="0 0 400 ${alto}" stroke-linejoin="round" stroke-linecap="round">
@@ -548,12 +550,117 @@
       ${contenido}</svg>`.replace(/(\d+\.\d{2})\d+/g,'$1');
   }
   const url=svg=>'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';
+  function instalarVoz(audio) {
+    if(!audio||audio.dataset.valle)return;
+    const dorado='#f9d998', oscuro='#243f36';
+    const tallo=path('M14 39Q34 7 73 16C97 21 112 8 136 14Q146 16 153 26M30 22Q20 9 10 16Q6 23 14 23Q19 22 17 18M108 15Q115 27 125 23Q128 19 124 18','none','#695025',1.45)
+      +[[15,39,-75,.82],[21,31,-43,1],[32,22,148,.94],[38,20,-28,.96],[48,15,34,.76],[55,15,147,.82],[68,16,53,.88],[79,17,121,.67],[95,16,30,.81],[112,13,72,.72],[136,14,140,.67]].map(([x,y,a,k],i)=>hojaVerde(x,y,a,k,[pino,'#82905c','#a37439'][i%3])).join('')
+      +[[39,25],[44,23],[44,29],[88,12],[93,9],[91,16]].map(([x,y])=>punto(x,y,2.4,'#af4430',tinta)+punto(x-.6,y-.8,.75,'#ffe9b2')).join('')
+      +estrella(145,32,.65)+estrella(67,30,.43)+estrella(12,65,.66);
+    const marco=dibujo(142,
+      path('M17 33Q20 24 43 23Q102 19 135 22C165 25 165 6 200 6C233 6 237 25 265 22Q330 19 359 23Q380 22 383 35Q387 73 382 108Q365 109 362 124Q276 128 224 125Q200 139 176 125Q110 127 38 124Q35 109 18 108Q15 72 17 33Z','url(#vitela)',tinta,1.65)
+      +ambos(path('M22 37Q37 22 63 26L139 26Q157 28 171 18M22 44Q20 79 23 103Q36 105 42 119Q108 121 179 120L193 126','none','#ab7737',1)
+        +path('M24 89Q26 95 33 90T39 88Q41 93 37 93M32 91Q26 78 23 85','none','#977036',.9)
+        +path('M26 101Q21 124 49 126Q41 110 26 101Z',pino,tinta,.95)
+        +path('M26 102Q32 117 44 123','none',dorado,.9)
+        +hojaVerde(34,116,-95,.86,'#849453')+hojaVerde(41,121,22,.58,'#b58238')
+        +tallo+estrella(183,125,.53))
+      +punto(200,127,3,oro,tinta)+punto(200,127,1.1,'#fffada'))
+      .replace('<defs>','<defs><radialGradient id="vitela" r=".65"><stop stop-color="#fff9df"/><stop offset=".7" stop-color="#fbe8b6"/><stop offset="1" stop-color="#dfae68"/></radialGradient>');
+    const medalla=punto(40,40,36,'#a87534',tinta,1.6)+punto(40,39,34,'#f1cc7d',tinta,1)
+      +punto(40,39,30.5,oscuro,tinta,1)+punto(40,39,27.7,'none','#d5ac61',1)
+      +serie(20,i=>grupo(40,39,i*18,1,punto(0,-32,1,'#82542e')))
+      +ambosMedalla()+path('M33 25Q32 24 32 27L32 51Q32 54 35 52L54 40Q56 39 54 37Z',dorado,'#f8eaca',1);
+    function ambosMedalla(){return estrella(40,17,.47)+estrella(40,61,.47);}
+    const svg=(n,body)=>`<svg viewBox="0 0 ${n} ${n}" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+    const pausa=medalla.slice(0,medalla.lastIndexOf('<path'))+path('M32 29H37V49H32ZM43 29H48V49H43Z',dorado,'#ffecc5',1);
+    const salto=dir=>svg(40,`<g transform="${dir<0?'translate(40 0) scale(-1 1)':'translate(0 0)'}">${path('M28 10A14 14 0 1 0 34 22M20 10H29L26 2','none',oscuro,2.2)}</g><text x="20" y="26" text-anchor="middle" fill="${oscuro}" font-size="15" font-weight="bold" font-family="Georgia,serif">10</text>`);
+    const altavoz=muted=>svg(32,path('M3 13H9L16 7V25L9 19H3Z',oscuro,oscuro,1.3)+path(muted?'M21 12L28 20M28 12L21 20':'M20 12Q24 16 20 20M24 8Q32 16 24 24','none',oscuro,2.2));
+    const boton=(cl,t,icono)=>`<button type="button" class="${cl}" aria-label="${t}" title="${t}">${icono}</button>`;
+    const caja=document.createElement('div');
+    caja.className='voz-valle';caja.setAttribute('role','group');caja.setAttribute('aria-label','Reproductor de la dedicatoria');
+    caja.innerHTML=`<div class="voz-botones">
+      ${boton('silencio','Silenciar',altavoz(false))}
+      ${boton('menos','Retroceder 10 segundos',salto(-1))}
+      ${boton('tocar','Reproducir',svg(80,medalla))}
+      ${boton('mas','Adelantar 10 segundos',salto(1))}
+      ${boton('ritmo','Cambiar velocidad','1×')}
+    </div><div class="voz-tiempo"><span>0:00</span><input type="range" min="0" max="1" step="0.01" value="0" aria-label="Posición de la grabación" disabled><span>–:––</span></div>`;
+    const css=document.createElement('style');
+    css.textContent=`
+      .voz-valle{position:relative;width:100%;margin:12px auto 4px;aspect-ratio:400/142;min-height:117px;background:${url(marco)} center/100% 100% no-repeat;filter:drop-shadow(0 3px 3px #60321621);font-family:Georgia,serif;color:#273d32}
+      .voz-botones,.voz-tiempo{display:flex;align-items:center;position:absolute;justify-content:space-between}
+      .voz-botones{inset:10% 8.5% 40%}
+      .voz-valle button{border:0;background:transparent;color:inherit;padding:0;display:grid;place-items:center;min-height:44px;min-width:44px;width:15%;border-radius:50%;font:700 16px Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+      .voz-valle button:active{transform:scale(.94)}
+      .voz-valle button:focus-visible,.voz-valle input:focus-visible{outline:2px solid #954119;outline-offset:1px}
+      .voz-valle button svg{width:72%;display:block;max-width:35px}
+      .voz-valle button.silencio svg{width:57%;max-width:27px}
+      .voz-valle button.tocar{width:24%;filter:drop-shadow(0 2px 1px #5d391c50)}
+      .voz-valle button.tocar svg{width:100%;max-width:79px}
+      .voz-tiempo{inset:57% 12.5% 11%;gap:7px;font-size:13px;font-weight:bold;font-variant-numeric:tabular-nums}
+      .voz-tiempo span{min-width:2.25em;white-space:nowrap}
+      .voz-tiempo input{height:36px;width:100%;min-width:0;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;touch-action:pan-y;--avance:0%}
+      .voz-tiempo input::-webkit-slider-runnable-track{height:5px;border-radius:8px;box-shadow:inset 0 0 0 1px #78582b80;background:linear-gradient(to right,#365b45 var(--avance),#dabb80 var(--avance))}
+      .voz-tiempo input::-moz-range-track{height:5px;border-radius:8px;background:linear-gradient(to right,#365b45 var(--avance),#dabb80 var(--avance))}
+      .voz-tiempo input::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff5b4,#de9c39 55%,#8d4a20);border:1.5px solid #5f381f;box-shadow:0 1px 2px #40230d66}
+      .voz-tiempo input::-moz-range-thumb{width:14px;height:14px;border:1px solid #623a17;border-radius:50%;background:#dfa73d}
+      .voz-valle[hidden]{display:none}
+    `;
+    const el=sel=>caja.querySelector(sel),play=el('.tocar'),mute=el('.silencio'),rate=el('.ritmo'),barra=el('input');
+    const [ahora,total]=caja.querySelectorAll('span');
+    const tiempo=n=>Number.isFinite(n)?Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0'):'–:––';
+    function estado(){
+      const parado=audio.paused||audio.ended;
+      play.innerHTML=svg(80,parado?medalla:pausa);
+      play.setAttribute('aria-label',play.title=parado?(audio.ended?'Volver a reproducir':'Reproducir'):'Pausar');
+    }
+    function volumen(){
+      mute.innerHTML=altavoz(audio.muted);
+      mute.setAttribute('aria-label',mute.title=audio.muted?'Activar sonido':'Silenciar');
+    }
+    function velocidad(){
+      rate.textContent=String(audio.playbackRate).replace('.',',')+'×';
+      rate.setAttribute('aria-label',rate.title='Cambiar velocidad. Actual: '+rate.textContent);
+    }
+    function pintarTiempo(){
+      const d=audio.duration,t=audio.currentTime;
+      const listo=Number.isFinite(d)&&d>0;
+      barra.disabled=el('.menos').disabled=el('.mas').disabled=!listo;
+      barra.max=listo?d:1;barra.value=t;
+      barra.style.setProperty('--avance',(listo?100*t/d:0)+'%');
+      ahora.textContent=tiempo(t);total.textContent=tiempo(d);
+      barra.setAttribute('aria-valuetext',tiempo(t)+' de '+tiempo(d));
+    }
+    function alternativa(){
+      caja.hidden=true;audio.controls=true;audio.hidden=false;
+    }
+    play.onclick=async()=>{if(!audio.paused&&!audio.ended){audio.pause();return;}
+      try{if(audio.ended)audio.currentTime=0;await audio.play();}
+      catch(e){if(e.name!=='AbortError')alternativa();}
+    };
+    mute.onclick=()=>{audio.muted=!audio.muted;volumen();};
+    rate.onclick=()=>{const opciones=[1,1.25,1.5,2,.75];audio.playbackRate=opciones[(opciones.indexOf(audio.playbackRate)+1)%opciones.length];velocidad();};
+    const ir=t=>{if(Number.isFinite(audio.duration))audio.currentTime=Math.max(0,Math.min(audio.duration,t));pintarTiempo();};
+    el('.menos').onclick=()=>ir(audio.currentTime-10);
+    el('.mas').onclick=()=>ir(audio.currentTime+10);
+    barra.oninput=()=>ir(Number(barra.value));
+    ['play','pause','ended','playing'].forEach(ev=>audio.addEventListener(ev,estado));
+    ['loadedmetadata','timeupdate','durationchange','seeked','ended'].forEach(ev=>audio.addEventListener(ev,pintarTiempo));
+    audio.addEventListener('volumechange',volumen);audio.addEventListener('ratechange',velocidad);
+    audio.addEventListener('error',alternativa);
+    pintarTiempo();estado();volumen();velocidad();
+    document.head.append(css);audio.after(caja);audio.dataset.valle='1';
+    if(audio.error)alternativa();else{audio.controls=false;audio.hidden=true;}
+  }
+  if(audio)instalarVoz(audio);
+  if(!hoja)return;
   const luna=dibujo(96,cabecera()), valle=dibujo(114,pie()), sello=dibujo(92,lacre());
   const textura=`<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168"><filter id="fibra"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fibra)" opacity=".16"/></svg>`;
   const papelFondo='linear-gradient(90deg,#bd854599,transparent 4%,#fff5cf50 25%,transparent 90%,#aa69287a),radial-gradient(ellipse at center,#fffae6 20%,#fff2cd 69%,#efd195 100%)';
   const estilo=document.createElement('style');
   estilo.textContent=`
-    #carta.valle {margin:20px -10px 24px;isolation:isolate;filter:drop-shadow(0 6px 5px #5a320f29);container-type:inline-size}
+    #carta.valle {margin:20px -10px 84px;isolation:isolate;filter:drop-shadow(0 6px 5px #5a320f29);container-type:inline-size}
     .valle .rodillo,.valle .boton{background:none!important;box-shadow:none;border-radius:0;pointer-events:none}
     .valle .rodillo{height:auto;margin:0;width:100%;overflow:visible}
     .valle .rodillo.t{aspect-ratio:400/29}
@@ -565,15 +672,21 @@
     .valle .desplegable,.valle .enrollado{margin:0 9%;background:${papelFondo};border-radius:0;box-shadow:inset 1px 0 #80562d,inset -1px 0 #80562d}
     .valle .enrollado{height:46px;height:12cqw;transition:height .72s ease .18s}
     .valle.ver .enrollado{height:0;margin:0 9%}
-    .valle .hoja{background:transparent;padding:16% 4.1% 25%;mix-blend-mode:multiply}
+    .valle .hoja{background:transparent;padding:16% 4.1% 25%;isolation:isolate}
     .valle .hoja::before{inset:0 2.2%;width:auto;border-left:1px solid #ab783c90;border-right:1px solid #ab783c90;outline:1px dotted #b77c354a;outline-offset:2px}
-    .valle .hoja::after{inset:0;background:${url(textura)} repeat;mix-blend-mode:multiply;z-index:2}
-    .valle .hoja a{mix-blend-mode:multiply}
-    .valle .hoja img:not([style]){filter:contrast(1.09)}.valle .hoja img{transition:opacity .7s ease .6s}
+    .valle .hoja::after{inset:0;background:${url(textura)} repeat;mix-blend-mode:multiply;z-index:0}
+    .valle .hoja a,.valle .hoja img{mix-blend-mode:normal}
+    .valle .hoja img{transition:opacity .7s ease .6s}
     .valle .desplegable::before,.valle .desplegable::after{height:12px}
     .valle .boton{width:100%;height:auto;aspect-ratio:400/92;top:0;left:0;margin:0;opacity:1;transform-origin:50% 35%;filter:drop-shadow(0 3px 2px #4e291d59);transition:transform .7s ease .25s,opacity .45s ease .42s}
     .valle .boton::before{inset:0;background-image:${url(sello)}}
-    .valle.ver .boton{opacity:0;transform:translateY(25px) rotate(23deg) scale(.8)}
+    .valle.ver .boton{top:auto;bottom:-53px;bottom:-13cqw;opacity:1;width:24%;left:59%;aspect-ratio:96/92;transform:none;animation:sello-gato .55s ease-out both}
+    .valle.ver .boton::before{background-size:416.6667% 100%;clip-path:inset(16% 0 0)}
+    .valle.con-voz.ver .boton{animation-delay:3.85s}
+    .valle.con-voz.ver::after{content:"";position:absolute;inset:0 0 auto;z-index:7;aspect-ratio:400/92;pointer-events:none;background:${url(sello)} center/contain no-repeat;animation:abrir-lacre 1.05s ease both}
+    @keyframes abrir-lacre{0%,32%{opacity:1}100%{opacity:0;transform:translate(5%,24px) rotate(12deg)}}
+    @media(prefers-reduced-motion:reduce){.valle.con-voz.ver::after{display:none}}
+    @keyframes sello-gato{from{opacity:0;transform:translateY(-8px) rotate(-8deg)}to{opacity:1;transform:none}}
     .valle:not(.ver) .rodillo.b::before{clip-path:inset(65% 0 0)}
     .valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 29%)}
     .valle.ver .rodillo.b::before{animation:valle-subir 1.6s ease both .86s}
@@ -582,4 +695,5 @@
   `;
   document.head.appendChild(estilo);
   carta.classList.add('valle');
+  if(audio)carta.classList.add('con-voz');
 })();
