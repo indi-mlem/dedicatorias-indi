@@ -707,3 +707,48 @@ if (document.querySelector('.valle .hoja img')) {
   `;
   document.head.append(estiloCarta);
 }
+
+(function permitirAbrirCarta() {
+  const carta = document.querySelector('#carta[hidden]');
+  const audio = document.querySelector('#aud');
+  if (!audio || !carta) return;
+
+  const boton = document.createElement('button');
+  boton.type = 'button';
+  boton.className = 'abrir-pergamino';
+  boton.setAttribute('aria-controls', carta.id);
+  boton.innerHTML = '<span>Desliza para abrir la carta</span><i aria-hidden="true">→</i>';
+  const estilo = document.createElement('style');
+  estilo.textContent = `
+    .abrir-pergamino {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto;padding:10px 20px;min-height:44px;border:1px solid #aa874d;border-radius:22px;background:#fff2cf;color:#47351e;font:600 16px Georgia,serif;cursor:pointer;touch-action:pan-y}
+    .abrir-pergamino i {font-style:normal;animation:indicar-deslizamiento 1.65s ease-in-out 4}
+    @keyframes indicar-deslizamiento {50%{transform:translateX(7px)}}
+    @media(prefers-reduced-motion:reduce){.abrir-pergamino i{animation:none}}
+  `;
+  document.head.append(estilo);
+  carta.before(boton);
+  function abrir() {
+    if (!carta.hidden) return;
+    carta.hidden = false;
+    carta.classList.add('ver');
+    const panel = carta.querySelector('.desplegable');
+    panel.style.height = 'auto';
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      panel.animate([{clipPath:'inset(0 0 100%)'},{clipPath:'inset(0)'}], {duration:550,easing:'ease-out'});
+    boton.remove();
+    carta.tabIndex = -1;
+    carta.focus({preventScroll:true});
+    carta.scrollIntoView({block:'start'});
+  }
+  let inicio;
+  boton.onpointerdown = evento => {
+    inicio = evento.clientX;
+    boton.setPointerCapture(evento.pointerId);
+  };
+  boton.onpointermove = evento => {
+    if (inicio !== undefined && Math.abs(evento.clientX - inicio) >= 38) abrir();
+  };
+  boton.onpointercancel = boton.onpointerup = () => {inicio = undefined};
+  boton.onclick = abrir;
+  audio.addEventListener('ended', () => boton.remove(), {once:true});
+})();
