@@ -98,8 +98,6 @@
   if(n>1){
     c.addEventListener('scroll',marca,{passive:true});
     pts.forEach(function(p,j){p.addEventListener('click',function(){c.scrollTo({left:j*c.clientWidth,behavior:'smooth'});});});
-    var tocado=false;['touchstart','mousedown','wheel'].forEach(function(e){c.addEventListener(e,function(){tocado=true;},{passive:true,once:true});});
-    setTimeout(function(){if(tocado)return;c.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){if(!tocado)c.scrollTo({left:0,behavior:'smooth'});},550);},900);
     marca();
   }
   var aud=document.getElementById('aud'),carta=document.getElementById('carta');
@@ -144,7 +142,23 @@
   }
 })();
 </script>
+
+<script>
+(function(){
+const c=document.querySelector('#c'),cover=c.firstElementChild, dots=document.querySelector('.puntos'),buttons=[...dots.children]
+function reset(){
+ if(c.firstElementChild!==cover)c.prepend(cover)
+ if(!dots.isConnected)c.parentNode.after(dots)
+ dots.replaceChildren(...buttons.slice(0,c.children.length))
+ c.scrollLeft=0
+ buttons.forEach((b,i)=>b.classList.toggle('on',i===0))
+}
+window.addEventListener('pageshow',()=>{reset();requestAnimationFrame(reset)})
+window.addEventListener('load',reset)
+
+window.iniciarPortada=reset
+})()
+</script>
 <script src="../editor.js?v=7f6a0cc7"></script>
-
-
-<script>(()=>{const c=document.querySelector('#c');try{let u=JSON.parse(localStorage.getItem('recortes-indi')||'{}');if(u['@orden:'+c.dataset.slug]||u['@portada:'+c.dataset.slug])return}catch{}const f=c.querySelector('img[data-f="tio-alberto-alcazar-foto1.webp"]');if(f){c.prepend(f.parentElement);c.scrollLeft=0}})()</script></body></html>
+<script>iniciarPortada();delete window.iniciarPortada</script>
+</body></html>
