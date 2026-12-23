@@ -72,8 +72,10 @@
 <body>
 <main>
   <div class="fila"><a class="todas" href="./">← Todas las dedicatorias</a></div>
-  
-  
+  <div class="marco">
+    <div class="carrusel" id="c" data-slug="papa" data-portada="papa-foto1.webp"><div class="slide"><img src="papa-foto1.webp" data-f="papa-foto1.webp" data-orig="papa-foto1.webp" alt="Foto de Iván Jesús (Papá)" decoding="async"></div></div>
+  </div>
+  <div class="puntos"><i></i></div>
   <h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Soy Iván Jesús (Papá), y esta es mi dedicatoria.</p>
   
@@ -142,7 +144,7 @@
     carta.classList.add('ver');vent0.style.height='auto';
   }
   if('mediaSession' in navigator){
-    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Iván Jesús (Papá)',artist:'Feliz cumpleaños, Indi',artwork:[]});
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Iván Jesús (Papá)',artist:'Feliz cumpleaños, Indi',artwork:[{"src":"papa-foto1.webp"}]});
   }
 })();
 </script>
