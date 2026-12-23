@@ -1,3 +1,7 @@
 construir.py
 __pycache__/
 limpiar_carta.py
+origen/
+libro/
+cartas-para-revisar/
+.DS_Store
