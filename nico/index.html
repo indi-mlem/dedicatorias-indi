@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Una dedicatoria de Nico</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{min-height:100svh;display:flex;justify-content:center;align-items:flex-start;background:#fdf3e7;font-family:Georgia,serif;color:#3b2a20;text-align:center}
+  main{padding:10px 14px 14px;max-width:420px;width:100%}
+  .carrusel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px;height:min(55svh,calc((100vw - 28px)*1.25),500px);touch-action:pan-x;background:#0b0b0b;box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-overflow-scrolling:touch}
+  .carrusel::-webkit-scrollbar{display:none}
+  .slide{position:relative;flex:0 0 100%;scroll-snap-align:center;overflow:hidden;padding:30px 12px;display:flex;align-items:center;justify-content:center}
+  .slide::before,.slide::after{content:"";position:absolute;left:0;right:0;height:30px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='30'%3E%3Crect x='5' y='9' width='12' height='12' rx='3' fill='%23fdf3e7'/%3E%3C/svg%3E") repeat-x center}
+  .slide::before{top:0}
+  .slide::after{bottom:0}
+  .slide img{max-width:100%;max-height:100%;width:auto;height:auto;border-radius:3px;display:block}
+  .puntos{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}
+  .puntos i{width:8px;height:8px;border-radius:50%;background:#3b2a20;opacity:.25;transition:opacity .2s,transform .2s;cursor:pointer}
+  .puntos i.on{opacity:.85;transform:scale(1.25)}
+  .todas{display:inline-block;margin:0 0 8px;padding:6px 14px;border-radius:999px;background:#3b2a20;color:#fdf3e7;font-size:.85rem;text-decoration:none;font-family:Georgia,serif}
+  main>.fila{text-align:left}
+  h1{font-size:1.35rem;margin:6px 0 2px}
+  p{margin:0 0 10px;font-size:.92rem;opacity:.75}
+  audio{width:100%}
+  .vid{width:100%;max-height:70vh;margin:12px 0 0;border-radius:14px;background:#000;display:block}
+  .carta{margin:30px 20px 16px;position:relative;filter:drop-shadow(0 10px 12px rgba(59,42,32,.22))}
+  .carta[hidden]{display:none}
+  @keyframes camina{0%{opacity:0;transform:translateX(-120px)}8%{opacity:1}100%{opacity:1;transform:none}}
+  @keyframes patitas{0%,100%{translate:0 0}50%{translate:0 -1.2px}}
+  .rodillo{position:relative;z-index:4;height:22px;margin:0 -14px;border-radius:11px;
+    background-image:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.1) 17%,rgba(255,240,210,.5) 36%,rgba(255,255,255,0) 52%,rgba(0,0,0,.2) 76%,rgba(0,0,0,.5) 100%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='22'><rect x='1' y='9' width='7' height='2.2' rx='1.1' fill='%23fff6e0'/></svg>");
+    box-shadow:0 5px 8px rgba(40,22,6,.3)}
+  .rodillo.t{background-color:#d8553f}
+  .rodillo.b{background-color:#3f8d7d}
+  .rodillo::before,.rodillo::after{content:"";position:absolute;top:-5px;width:32px;height:32px;border-radius:50%;
+    background:radial-gradient(circle at 39% 39%,#4b2c1a 0 1.7px,transparent 2.3px),radial-gradient(circle at 61% 39%,#4b2c1a 0 1.7px,transparent 2.3px),radial-gradient(circle at 39% 61%,#4b2c1a 0 1.7px,transparent 2.3px),radial-gradient(circle at 61% 61%,#4b2c1a 0 1.7px,transparent 2.3px),radial-gradient(circle at 36% 30%,var(--b1),var(--b2) 62%,var(--b3));
+    box-shadow:0 3px 5px rgba(0,0,0,.35),inset 0 0 0 3px rgba(255,255,255,.28),inset 0 0 0 4.5px rgba(0,0,0,.13)}
+  .rodillo.t{--b1:#fff0b0;--b2:#f0c04e;--b3:#c58a1c}
+  .rodillo.b{--b1:#ffffff;--b2:#f6ead0;--b3:#d2b57e}
+  .rodillo::before{left:-18px}
+  .rodillo::after{right:-18px}
+  .enrollado{position:relative;z-index:2;height:30px;margin:-6px 3px -6px;border-radius:8px;background-color:#fbf4e2;
+    background-image:linear-gradient(180deg,rgba(60,30,5,.38) 0%,rgba(60,30,5,.06) 22%,rgba(255,255,255,.6) 45%,rgba(255,255,255,0) 60%,rgba(70,38,8,.26) 100%),repeating-linear-gradient(90deg,rgba(63,141,125,.16) 0 1.5px,transparent 1.5px 9px);
+    transition:height 1.25s cubic-bezier(.5,0,.2,1) .15s,margin 1.25s cubic-bezier(.5,0,.2,1) .15s,opacity .8s ease .55s}
+  .carta.ver .enrollado{height:0;margin:0 3px;opacity:0}
+  .desplegable{position:relative;height:0;overflow:hidden;margin:0 7px}
+  .desplegable::before,.desplegable::after{content:"";position:absolute;left:0;right:0;z-index:5;pointer-events:none}
+  .desplegable::before{top:0;height:14px;background:linear-gradient(rgba(60,32,6,.16),rgba(60,32,6,0))}
+  .desplegable::after{bottom:0;height:30px;background:linear-gradient(rgba(60,32,6,0),rgba(60,32,6,.12))}
+  .hoja{position:relative;padding:20px 14px 24px;background:#fff}
+  .hoja a{display:block;position:relative;z-index:1}
+  .hoja img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease 1.3s}
+  .carta.ver .hoja img{opacity:1}
+  .cinta{position:absolute;z-index:6;left:50%;top:-10px;width:30px;height:86px;margin-left:-15px;
+    background:radial-gradient(circle,rgba(255,255,255,.9) 0 2.3px,transparent 2.8px) 0 0/14px 14px,linear-gradient(90deg,#b73a28,#e0614a 45%,#c44632);
+    box-shadow:0 4px 8px rgba(0,0,0,.35);clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);transition:transform 1.5s cubic-bezier(.55,0,.9,.55) .1s,opacity 1s ease .7s}
+  .boton{position:absolute;z-index:7;left:50%;top:18px;width:38px;height:38px;margin-left:-19px;border-radius:50%;
+    background:radial-gradient(circle at 42% 42%,#c4553a 0 1.7px,transparent 2.4px),radial-gradient(circle at 58% 42%,#c4553a 0 1.7px,transparent 2.4px),radial-gradient(circle at 42% 58%,#c4553a 0 1.7px,transparent 2.4px),radial-gradient(circle at 58% 58%,#c4553a 0 1.7px,transparent 2.4px),radial-gradient(circle at 36% 30%,#fffaf0,#f3e3bb 62%,#cfae6f);
+    box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.35),inset 0 0 0 5.5px rgba(120,80,30,.18);transition:transform 1.5s cubic-bezier(.55,0,.9,.55) .1s,opacity 1s ease .7s}
+  .carta.ver .cinta{transform:translate(70px,260px) rotate(38deg);opacity:0}
+  .carta.ver .boton{transform:translate(70px,250px) rotate(110deg);opacity:0}
+  .mariq{position:absolute;z-index:8;right:54px;bottom:4px;width:19px;height:15px;opacity:0;pointer-events:none}
+  .mariq::before{content:"";position:absolute;inset:0;border-radius:50% 46% 46% 50%;box-shadow:0 1px 2px rgba(0,0,0,.35);
+    background:radial-gradient(circle at 30% 38%,#1b1b1b 0 1.7px,transparent 2.1px),radial-gradient(circle at 62% 30%,#1b1b1b 0 1.7px,transparent 2.1px),radial-gradient(circle at 56% 74%,#1b1b1b 0 1.6px,transparent 2px),radial-gradient(circle at 24% 72%,#1b1b1b 0 1.5px,transparent 1.9px),linear-gradient(0deg,transparent 47%,rgba(27,27,27,.9) 47% 53%,transparent 53%),radial-gradient(circle at 36% 30%,#ff7a65,#cf2a1e 70%)}
+  .mariq::after{content:"";position:absolute;right:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:#1b1b1b}
+  .carta.ver .mariq{animation:camina 2.6s ease-out 4.3s both,patitas .22s linear 4.3s 12}
+  @media (prefers-reduced-motion:reduce){.enrollado,.hoja img,.cinta,.boton{transition:none}.carta.ver .mariq{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<main>
+  <div class="fila"><a class="todas" href="../">← Todas las dedicatorias</a></div>
+  <div class="marco">
+    <div class="carrusel" id="c" data-slug="nico" data-portada="Nico.jpg">
+      <div class="slide"><img src="foto1.jpg?v=74ec6489" data-f="Nico.jpg" alt="Foto de Nico" decoding="async"></div>
+    </div>
+  </div>
+
+  <h1>🎂 Feliz cumpleaños, Indi</h1>
+  <p>Soy Nico, y esta es mi dedicatoria.</p>
+  <audio id="aud" controls preload="metadata" src="audio.mp3"></audio>
+  <section class="carta" id="carta" hidden>
+    <div class="rodillo t"></div>
+    <div class="enrollado"></div>
+    <div class="desplegable"><div class="hoja"><a href="carta.jpg?v=f8bec264"><img src="carta.jpg?v=f8bec264" alt="Dedicatoria escrita a mano por Nico"></a></div></div>
+    <div class="rodillo b"></div>
+    <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
+  </section>
+</main>
+<script>
+(function(){
+  var c=document.getElementById('c'),pts=document.querySelectorAll('.puntos i'),n=pts.length;
+  function actual(){return Math.round(c.scrollLeft/c.clientWidth);}
+  function marca(){var k=actual();pts.forEach(function(p,j){p.classList.toggle('on',j===k)});}
+  if(n>1){
+    c.addEventListener('scroll',marca,{passive:true});
+    pts.forEach(function(p,j){p.addEventListener('click',function(){c.scrollTo({left:j*c.clientWidth,behavior:'smooth'});});});
+    var tocado=false;['touchstart','mousedown','wheel'].forEach(function(e){c.addEventListener(e,function(){tocado=true;},{passive:true,once:true});});
+    setTimeout(function(){if(tocado)return;c.scrollTo({left:70,behavior:'smooth'});setTimeout(function(){if(!tocado)c.scrollTo({left:0,behavior:'smooth'});},550);},900);
+    marca();
+  }
+  var aud=document.getElementById('aud'),carta=document.getElementById('carta');
+  var usuario=false;['touchstart','wheel','mousedown'].forEach(function(e){window.addEventListener(e,function(){usuario=true;},{passive:true});});
+  function sigue(t0){
+    var rb=carta.querySelector('.rodillo.b'),rt=carta.querySelector('.rodillo.t');
+    (function paso(){
+      if(performance.now()-t0>5200||usuario)return;
+      var b=rb.getBoundingClientRect(),t=rt.getBoundingClientRect(),dy=b.bottom-(window.innerHeight-18);
+      if(dy>0)window.scrollBy(0,Math.min(dy,Math.max(0,t.top-10)));
+      requestAnimationFrame(paso);
+    })();
+  }
+  var abierta=false;
+  function desenrolla(){
+    if(abierta)return;abierta=true;
+    var vent=carta.querySelector('.desplegable'),hoja=carta.querySelector('.hoja'),img=hoja.querySelector('img'),rods=carta.querySelectorAll('.rodillo');
+    function arranca(){
+      var H=hoja.offsetHeight,t0=performance.now(),D=3600,ret=550;
+      carta.classList.add('ver');
+      if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){vent.style.height='auto';return;}
+      sigue(t0);
+      (function f(now){
+        var x=Math.min(1,Math.max(0,(now-t0-ret)/D)),p=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+        vent.style.height=(H*p)+'px';
+        var gp=(-H*p*.7)+'px';
+        for(var i=0;i<rods.length;i++)rods[i].style.backgroundPosition='0 0,0 '+gp;
+        if(x<1)requestAnimationFrame(f);else vent.style.height='auto';
+      })(t0);
+    }
+    if(img.complete&&img.naturalWidth)arranca();else img.addEventListener('load',arranca,{once:true});
+  }
+  function abre(){carta.hidden=false;usuario=false;carta.scrollIntoView({block:'center'});setTimeout(desenrolla,80);}
+  if(aud&&carta)aud.addEventListener('ended',abre);
+  if(!aud&&carta){
+    abierta=true;
+    var vent0=carta.querySelector('.desplegable');
+    carta.classList.add('ver');vent0.style.height='auto';
+  }
+  if('mediaSession' in navigator){
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Nico',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpg'}]});
+  }
+})();
+</script>
+<script src="../editor.js?v=7f6a0cc7"></script>
+</body>
+</html>
