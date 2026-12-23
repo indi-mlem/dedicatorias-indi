@@ -697,3 +697,13 @@
   carta.classList.add('valle');
   if(audio)carta.classList.add('con-voz');
 })();
+
+// El blanco del manuscrito deja ver el papel. Multiplicar conserva la tinta de color.
+if (document.querySelector('.valle .hoja img')) {
+  const estiloCarta = document.createElement('style');
+  estiloCarta.textContent = `
+    #carta.valle .hoja { isolation: auto; }
+    #carta.valle .hoja a { mix-blend-mode: multiply; }
+  `;
+  document.head.append(estiloCarta);
+}
