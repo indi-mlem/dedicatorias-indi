@@ -136,8 +136,9 @@
   function abre(){carta.hidden=false;usuario=false;carta.scrollIntoView({block:'center'});setTimeout(desenrolla,80);}
   if(aud&&carta)aud.addEventListener('ended',abre);
   if(!aud&&carta){
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();usuario=false;setTimeout(desenrolla,500);}},{threshold:.6});io.observe(carta);}
-    else desenrolla();
+    abierta=true;
+    var vent0=carta.querySelector('.desplegable');
+    carta.classList.add('ver');vent0.style.height='auto';
   }
   if('mediaSession' in navigator){
     navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Andrés Fuica',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpg'}]});
