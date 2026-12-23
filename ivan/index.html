@@ -54,7 +54,7 @@
   .hoja img{display:block;width:100%;height:auto;mix-blend-mode:multiply;opacity:0;transition:opacity 1.4s ease 1.3s}
   .carta.ver .hoja img{opacity:1}
   #carta-ampliada{display:none}
-  #carta-ampliada:target{display:flex;position:fixed;inset:0;z-index:100;background:white;overflow:auto;cursor:zoom-out}
+  #carta-ampliada:target{display:flex;position:fixed;inset:0;z-index:100;background:linear-gradient(90deg,#bd854599,transparent 4%,#fff5cf50 25%,transparent 90%,#aa69287a),radial-gradient(ellipse at center,#fffae6 20%,#fff2cd 69%,#efd195 100%);overflow:auto;cursor:zoom-out}
   #carta-ampliada img{display:block;width:100%;height:auto;margin:auto;flex:none}
   body:has(#carta-ampliada:target){overflow:hidden}
   .cinta{position:absolute;z-index:6;left:50%;top:-10px;width:30px;height:86px;margin-left:-15px;
@@ -93,11 +93,11 @@
   <section class="carta" id="carta">
     <div class="rodillo t"></div>
     <div class="enrollado"></div>
-    <div class="desplegable"><div class="hoja"><a href="#carta-ampliada"><img src="carta.jpg?v=0224c681" style="filter:invert(1) contrast(1.13)" alt="Dedicatoria escrita a mano por Iván"></a></div></div>
+    <div class="desplegable"><div class="hoja"><a href="#carta-ampliada"><img src="carta.jpg?v=0224c681" style="filter:url(#tinta-ivan)" alt="Dedicatoria escrita a mano por Iván"></a></div></div>
     <div class="rodillo b"></div>
     <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
   </section>
-  <a id="carta-ampliada" href="#carta" aria-label="Volver a la dedicatoria"><img src="carta.jpg?v=0224c681" style="filter:invert(1) contrast(1.13)" alt="Carta de Iván ampliada"></a>
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg"><defs><filter id="tinta-ivan" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .25 .84 .085 0 -.065"/></filter></defs></svg><a id="carta-ampliada" href="#carta" aria-label="Volver a la dedicatoria"><img src="carta.jpg?v=0224c681" style="filter:url(#tinta-ivan)" alt="Carta de Iván ampliada"></a>
 </main>
 <script>
 (function(){
