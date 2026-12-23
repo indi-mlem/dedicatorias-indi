@@ -689,11 +689,24 @@
     @keyframes sello-gato{from{opacity:0;transform:translateY(-8px) rotate(-8deg)}to{opacity:1;transform:none}}
     .valle:not(.ver) .rodillo.b::before{clip-path:inset(65% 0 0)}
     .valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 29%)}
-    .valle.ver .rodillo.b::before{animation:valle-subir 1.6s ease both .86s}
-    @keyframes valle-subir{from{clip-path:inset(65% 0 0)}to{clip-path:inset(0)}}
+    .valle .rodillo.b::before{clip-path:inset(70.2% 0 0)}
+    .valle .rodillo.t::before,.valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 69.8%)}
+    .valle .enrollado{height:5cqw}
+    .valle .hoja img{transition:none}
+    .valle .desplegable{overflow:hidden}
+    .valle .ornamento{position:absolute;left:50%;width:100cqw;transform:translateX(-50%);pointer-events:none;background-size:100% 100%;z-index:2}
+    .valle .ornamento.superior{top:-7.25cqw;aspect-ratio:400/96;background-image:${url(luna)}}
+    .valle .ornamento.inferior{bottom:-8.5cqw;aspect-ratio:400/114;background-image:${url(valle)}}
+    .valle .rodillo.b{transform-origin:top;z-index:6}
     @media(prefers-reduced-motion:reduce){.valle *,.valle *::before{animation:none!important;transition:none!important}}
   `;
   document.head.appendChild(estilo);
+  for (const posicion of ['superior','inferior']) {
+    const dibujo = document.createElement('i');
+    dibujo.className = 'ornamento ' + posicion;
+    dibujo.setAttribute('aria-hidden','true');
+    hoja.append(dibujo);
+  }
   carta.classList.add('valle');
   if(audio)carta.classList.add('con-voz');
 })();
@@ -732,9 +745,22 @@ if (document.querySelector('.valle .hoja img')) {
     carta.hidden = false;
     carta.classList.add('ver');
     const panel = carta.querySelector('.desplegable');
-    panel.style.height = 'auto';
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      panel.animate([{clipPath:'inset(0 0 100%)'},{clipPath:'inset(0)'}], {duration:550,easing:'ease-out'});
+    async function desenrollar() {
+      const imagen = panel.querySelector('img');
+      if (!imagen.complete) await imagen.decode().catch(() => {});
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const duracion = 2600;
+        const ritmo = 'cubic-bezier(.36,.02,.22,1)';
+        const altura = panel.querySelector('.hoja').offsetHeight;
+        const apertura = panel.animate([{height:'0px'},{height:altura+'px'}],
+          {duration:duracion,easing:ritmo});
+        carta.querySelector('.rodillo.b').animate([{transform:'scaleY(1.3)'},{transform:'scaleY(1)'}],
+          {duration:duracion,easing:ritmo});
+        await apertura.finished;
+      }
+      panel.style.height = 'auto';
+    }
+    desenrollar();
     boton.remove();
     carta.tabIndex = -1;
     carta.focus({preventScroll:true});
