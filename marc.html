@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
+<!doctype html>
+<html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Una dedicatoria de Marc</title>
@@ -67,14 +66,17 @@
   .mariq::after{content:"";position:absolute;right:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:#1b1b1b}
   .carta.ver .mariq{animation:camina 2.6s ease-out 4.3s both,patitas .22s linear 4.3s 12}
   @media (prefers-reduced-motion:reduce){.enrollado,.hoja img,.cinta,.boton{transition:none}.carta.ver .mariq{animation:none;opacity:1}}
-.hoja{background:#fff2d6}.mensaje{font:clamp(18px,4.7vw,23px)/1.52 Georgia,serif;text-align:left;color:#27203f;padding:8px}.mensaje p{font:inherit;color:inherit;opacity:1}audio{display:block;width:94%;margin:1rem auto}.hoja img{transition:none!important}</style>
+
+.mensaje,details{position:relative;z-index:1;text-align:left;color:#352019;padding:8px;font:clamp(17px,4.7vw,22px)/1.52 Georgia,serif}.mensaje p,details p{font:inherit;color:inherit;opacity:1;margin:0 0 .85em}summary{cursor:pointer;text-align:center;text-decoration:underline;margin-bottom:1em}</style>
 </head>
 <body>
 <main>
   <div class="fila"><a class="todas" href="./">← Todas las dedicatorias</a></div>
+  
+  
   <h1>🎂 Feliz cumpleaños, Indi</h1>
-  <p>Soy Marc y esta es mi dedicatoria.</p>
-
+  <p>Soy Marc, y esta es mi dedicatoria.</p>
+  
   <section class="carta" id="carta">
     <div class="rodillo t"></div>
     <div class="enrollado"></div>
@@ -108,7 +110,7 @@
   }
   var abierta=false;
   function desenrolla(){
-    if(abierta)return;abierta=true;
+    if(abierta||carta.classList.contains('ver'))return;abierta=true;
     var vent=carta.querySelector('.desplegable'),hoja=carta.querySelector('.hoja'),img=hoja.querySelector('img'),rods=carta.querySelectorAll('.rodillo');
     function arranca(){
       var H=hoja.offsetHeight,t0=performance.now(),D=3600,ret=550;
@@ -137,6 +139,7 @@
   }
 })();
 </script>
-<script src="editor.js?v=7f6a0cc7"></script>
-</body>
-</html>
+<script src="./editor.js?v=7f6a0cc7"></script>
+
+
+</body></html>

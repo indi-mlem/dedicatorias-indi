@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
+<!doctype html>
+<html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Una dedicatoria de Iván Jesús (Papá)</title>
@@ -67,14 +66,17 @@
   .mariq::after{content:"";position:absolute;right:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:#1b1b1b}
   .carta.ver .mariq{animation:camina 2.6s ease-out 4.3s both,patitas .22s linear 4.3s 12}
   @media (prefers-reduced-motion:reduce){.enrollado,.hoja img,.cinta,.boton{transition:none}.carta.ver .mariq{animation:none;opacity:1}}
-</style>
+
+.mensaje,details{position:relative;z-index:1;text-align:left;color:#352019;padding:8px;font:clamp(17px,4.7vw,22px)/1.52 Georgia,serif}.mensaje p,details p{font:inherit;color:inherit;opacity:1;margin:0 0 .85em}summary{cursor:pointer;text-align:center;text-decoration:underline;margin-bottom:1em}</style>
 </head>
 <body>
 <main>
   <div class="fila"><a class="todas" href="./">← Todas las dedicatorias</a></div>
+  
+  
   <h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Soy Iván Jesús (Papá), y esta es mi dedicatoria.</p>
-
+  
   <section class="carta" id="carta">
     <div class="rodillo t"></div>
     <div class="enrollado"></div>
@@ -82,14 +84,14 @@
     <div class="rodillo b"></div>
     <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
   </section>
-<section id="carta-en-texto" style="text-align:left;background:#fff3d4;color:#2d2014;padding:clamp(16px,4vw,36px);border:1px solid #d5b378;margin:24px auto;max-width:680px;font:clamp(18px,3vw,23px)/1.55 Georgia,serif"><h2 style="margin-top:0;font:inherit;font-weight:bold">Carta de Iván Jesús (Papá)</h2>
+<details id="carta-en-texto"><summary>Leer la carta de papá en texto</summary>
  <p>Solo soy ese que desde que te vio supo que las princesas realmente existen y tú eres la prueba viviente.</p>
  <p>Te vi nacer, lo grabé, al igual que con tu hermano. Te cargué y te amé desde que supe que venías en camino.</p>
  <p>Nunca te pregunté si te gustó tu nombre. Quiero pensar que sí.</p>
  <p>Te deseo paz mental, amor, estabilidad general, salud y que este 26/12 sea memorable.</p>
  <p>Te amo, mi Totipotis. Tu papito. Besitos…</p>
  <p>Iván Jesús Peña Villegas</p>
- <p lang="en">You and Ivan make me proud!</p><p><a style="color:inherit" href="carta-papa.png">Ver el manuscrito a tamaño completo</a></p></section></main>
+ <p lang="en">You and Ivan make me proud!</p><p><a style="color:inherit" href="carta-papa.png">Ver el manuscrito a tamaño completo</a></p></details></main>
 <script>
 (function(){
   var c=document.getElementById('c'),pts=document.querySelectorAll('.puntos i'),n=pts.length;
@@ -115,7 +117,7 @@
   }
   var abierta=false;
   function desenrolla(){
-    if(abierta)return;abierta=true;
+    if(abierta||carta.classList.contains('ver'))return;abierta=true;
     var vent=carta.querySelector('.desplegable'),hoja=carta.querySelector('.hoja'),img=hoja.querySelector('img'),rods=carta.querySelectorAll('.rodillo');
     function arranca(){
       var H=hoja.offsetHeight,t0=performance.now(),D=3600,ret=550;
@@ -144,6 +146,7 @@
   }
 })();
 </script>
-<script src="editor.js?v=7f6a0cc7"></script>
-</body>
-</html>
+<script src="./editor.js?v=7f6a0cc7"></script>
+
+
+</body></html>
