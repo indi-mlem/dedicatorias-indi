@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
+<!doctype html>
+<html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Una dedicatoria de Gilberto</title>
@@ -78,9 +77,9 @@
       <div class="slide"><img src="foto2.jpg?v=b58a00f3" data-f="Gilberto 2.jpg" data-orig="orig/foto2.jpg" loading="lazy" alt="Foto de Gilberto" decoding="async"></div>
       <div class="slide"><img src="foto3.jpg?v=620aa76f" data-f="Gilberto 3.jpg" data-orig="orig/foto3.jpg" loading="lazy" alt="Foto de Gilberto" decoding="async"></div>
       <div class="slide"><img src="foto4.jpg?v=2f06e6ab" data-f="Midgalia Ibarra y Gilberto y Juan Ibarra y Alberto pareja Juan Ibarra.jpg" data-orig="orig/foto4.jpg" loading="lazy" alt="Foto de Gilberto" decoding="async"></div>
-    </div>
+    <div class="slide"><img src="gilberto-regalo.webp" data-f="gilberto-regalo.webp" data-orig="gilberto-regalo.webp" alt="Abriendo un regalo en familia" decoding="async"></div></div>
   </div>
-  <div class="puntos"><i></i><i></i><i></i><i></i></div>
+  <div class="puntos"><i></i><i></i><i></i><i></i><i></i></div>
   <h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Soy Gilberto, y esta es mi dedicatoria.</p>
 
@@ -147,5 +146,20 @@
 })();
 </script>
 <script src="../editor.js?v=7f6a0cc7"></script>
-</body>
-</html>
+
+
+<script>
+for (const [file, x, y, width, height] of [["gilberto-regalo.webp",0,250,1028,1285]]) {
+  const img = document.querySelector('#c img[data-f="' + file + '"]');
+  const applyFrame = () => {
+    if (img.getAttribute('src') !== file || !img.naturalWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(img, x, y, width, height, 0, 0, width, height);
+    img.src = canvas.toDataURL('image/webp', 0.96);
+  };
+  img.addEventListener('load', applyFrame);
+  applyFrame();
+}
+</script></body></html>
