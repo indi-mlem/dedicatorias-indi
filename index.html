@@ -126,17 +126,17 @@
 </style>
 <script>
   try {
-    if(!sessionStorage.getItem('cartas238')){
-      Promise.all(['juan.html?v=237','juan.html','juan.html?v=234','juan.html?v=236','abuelo-enrique.html?v=224'].map(url=>fetch(url,{cache:'reload'}))).then(res=>{
-        if(res.every(r=>r.ok))sessionStorage.setItem('cartas238','1')
+    if(!sessionStorage.getItem('cartas242')){
+      Promise.all(['milo.html','juan.html?v=237','juan.html','juan.html?v=234','juan.html?v=236','abuelo-enrique.html?v=224'].map(url=>fetch(url,{cache:'reload'}))).then(res=>{
+        if(res.every(r=>r.ok))sessionStorage.setItem('cartas242','1')
       }).catch(()=>{})
     }
   } catch {}
   // Actualizar una vez la copia de las páginas que mantienen el enlace antiguo.
   try {
-    if(!sessionStorage.getItem('pergamino241')) {
+    if(!sessionStorage.getItem('pergamino242')) {
       Promise.all(['7f6a0cc7','tinta137','roll133','roll129','234','237','238','239'].map(v=>fetch('editor.js?v='+v,{cache:'reload'}))).then(res=>res[0]).then(r=>r.ok?r.text():'').then(js=>{
-        if(js.includes('fondoIndira241'))sessionStorage.setItem('pergamino241','1');
+        if(js.includes('fondoIndira242'))sessionStorage.setItem('pergamino242','1');
       }).catch(()=>{});
     }
   } catch {}
