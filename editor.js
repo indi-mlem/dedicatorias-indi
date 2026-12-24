@@ -1,6 +1,29 @@
-// fondoIndira239
+// fondoIndira241
 (() => {
   const base = new URL('.',document.currentScript.src).href;
+
+  const nombres={"Iván Jesús (Papá)":"Papá","Migdalia Ibarra":"Mamá","Tío Alberto Alcázar":"Tío Alberto","Sara":"Sara Campos","Juan Ibarra":"Tío Juan","Mari Carmen Escribano":"Yaya Mari Carmen"};
+  const presentacion=document.querySelector('main > p');
+  if(presentacion)for(const [antes,ahora] of Object.entries(nombres)){
+    if(!presentacion.textContent.includes('Soy '+antes+','))continue;
+    for(const nodo of presentacion.childNodes)if(nodo.nodeType===3)nodo.nodeValue=nodo.nodeValue.replace(antes,ahora);
+    document.title=document.title.replace(antes,ahora);
+    for(const elemento of document.querySelectorAll('img[alt], [aria-label]')){
+      for(const atributo of ['alt','aria-label']){
+        const texto=elemento.getAttribute(atributo);
+        if(texto?.includes(antes))elemento.setAttribute(atributo,texto.replace(antes,ahora));
+      }
+    }
+  }
+  if(document.querySelector('[data-slug="yenny"]')){
+    const original=document.querySelector('.hoja img');
+    if(original){
+      original.src=base+'yenny-tinta.svg';
+      original.closest('a').href=original.src;
+      original.style.mixBlendMode='normal';
+      original.closest('a').style.setProperty('mix-blend-mode','normal','important');
+    }
+  }
   const style = document.createElement('style');
   style.textContent = `
     @font-face{font-family:Almendra;src:url("${base}Almendra-Regular.ttf") format("truetype");font-display:swap}
@@ -832,7 +855,7 @@ if (document.querySelector('.valle .hoja img')) {
       if(x<1)return requestAnimationFrame(paso);
       eventos.forEach(ev=>window.removeEventListener(ev,detener));
       animando=false;
-      if(abrir)terminar();
+      if(abrir){terminar();if(seguir)carta.scrollIntoView({block:'center',behavior:'smooth'})}
       else if(automatico)continuar(true,450);
     }
     requestAnimationFrame(paso);
