@@ -681,13 +681,12 @@
     .valle .desplegable::before,.valle .desplegable::after{height:12px}
     .valle .boton{width:100%;height:auto;aspect-ratio:400/92;top:0;left:0;margin:0;opacity:1;transform-origin:50% 35%;filter:drop-shadow(0 3px 2px #4e291d59);transition:transform .7s ease .25s,opacity .45s ease .42s}
     .valle .boton::before{inset:0;background-image:${url(sello)}}
-    .valle.ver .boton{top:auto;bottom:-53px;bottom:-13cqw;opacity:1;width:24%;left:59%;aspect-ratio:96/92;transform:none;animation:sello-gato .55s ease-out both}
-    .valle.ver .boton::before{background-size:416.6667% 100%;clip-path:inset(16% 0 0)}
-    .valle.con-voz.ver .boton{animation-delay:3.85s}
-    .valle.con-voz.ver::after{content:"";position:absolute;inset:0 0 auto;z-index:7;aspect-ratio:400/92;pointer-events:none;background:${url(sello)} center/contain no-repeat;animation:abrir-lacre 1.05s ease both}
-    @keyframes abrir-lacre{0%,32%{opacity:1}100%{opacity:0;transform:translate(5%,24px) rotate(12deg)}}
-    @media(prefers-reduced-motion:reduce){.valle.con-voz.ver::after{display:none}}
-    @keyframes sello-gato{from{opacity:0;transform:translateY(-8px) rotate(-8deg)}to{opacity:1;transform:none}}
+
+    #carta.valle.ver .boton{display:none}
+    #carta.valle .boton{transition:opacity .28s ease,transform .28s ease}
+    #carta.valle.soltar .boton{opacity:0;transform:translateY(12px) rotate(9deg)}
+    #carta.valle .enrollado{transition:height .72s ease,opacity .72s ease}
+    #carta.valle .rodillo.b::before{clip-path:inset(70.2% 0 0)}
     .valle:not(.ver) .rodillo.b::before{clip-path:inset(65% 0 0)}
     .valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 29%)}
     .valle .rodillo.b::before{clip-path:inset(70.2% 0 0)}
@@ -722,12 +721,61 @@ if (document.querySelector('.valle .hoja img')) {
   document.head.append(estiloCarta);
 }
 
-(function permitirAbrirCarta() {
-  const carta = document.querySelector('#carta[hidden]');
-  const audio = document.querySelector('#aud');
-  if (!audio || !carta) return;
 
-  const boton = document.createElement('button');
+(function permitirAbrirCarta() {
+  const carta=document.querySelector('#carta.valle');
+  const panel=carta?.querySelector('.desplegable'), hoja=panel?.querySelector('.hoja');
+  if(!hoja)return;
+  const audio=document.getElementById('aud');
+  let boton, iniciada=false;
+  carta.classList.remove('ver');
+  panel.style.height='0px';
+  const pausa=ms=>new Promise(fin=>setTimeout(fin,ms));
+  async function abrir(){
+    if(iniciada)return;
+    iniciada=true;
+    carta.hidden=false;
+    if(boton){
+      boton.remove();
+      carta.tabIndex=-1;
+      carta.focus({preventScroll:true});
+      carta.scrollIntoView({block:'start'});
+    }
+    const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reducir){
+      const imgs=Array.from(hoja.querySelectorAll('img'),img=>{
+        img.loading='eager';
+        if(!img.complete)return img.decode().catch(()=>{});
+      });
+      await Promise.all([pausa(480),Promise.race([Promise.all(imgs),pausa(4500)])]);
+      carta.classList.add('soltar');
+      await pausa(290);
+    }
+    carta.classList.add('ver');
+    if(!reducir){
+      const opts={duration:2600,easing:'cubic-bezier(.36,.02,.22,1)'};
+      // El borde inferior avanza con el papel, incluso al cambiar la orientación.
+
+      if(panel.animate){
+        const tramos=()=>[{height:'0px'},{height:hoja.offsetHeight+'px'}];
+        const avance=panel.animate(tramos(),opts);
+        const ajuste=window.ResizeObserver && new ResizeObserver(()=>avance.effect.setKeyframes(tramos()));
+        ajuste?.observe(hoja);
+        try{await avance.finished;}catch{}finally{ajuste?.disconnect();}
+      }
+    }
+    panel.style.height='auto';
+  }
+  if(!audio||!carta.hidden){
+    if('IntersectionObserver' in window){
+      const observador=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)){observador.disconnect();abrir();}
+      },{threshold:.35});
+      observador.observe(carta);
+    }else abrir();
+    return;
+  }
+  boton=document.createElement('button');
   boton.type = 'button';
   boton.className = 'abrir-pergamino';
   boton.setAttribute('aria-controls', carta.id);
@@ -741,32 +789,6 @@ if (document.querySelector('.valle .hoja img')) {
   `;
   document.head.append(estilo);
   carta.before(boton);
-  function abrir() {
-    if (!carta.hidden) return;
-    carta.hidden = false;
-    carta.classList.add('ver');
-    const panel = carta.querySelector('.desplegable');
-    async function desenrollar() {
-      const imagen = panel.querySelector('img');
-      if (!imagen.complete) await imagen.decode().catch(() => {});
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const duracion = 2600;
-        const ritmo = 'cubic-bezier(.36,.02,.22,1)';
-        const altura = panel.querySelector('.hoja').offsetHeight;
-        const apertura = panel.animate([{height:'0px'},{height:altura+'px'}],
-          {duration:duracion,easing:ritmo});
-        carta.querySelector('.rodillo.b').animate([{transform:'scaleY(1.3)'},{transform:'scaleY(1)'}],
-          {duration:duracion,easing:ritmo});
-        await apertura.finished;
-      }
-      panel.style.height = 'auto';
-    }
-    desenrollar();
-    boton.remove();
-    carta.tabIndex = -1;
-    carta.focus({preventScroll:true});
-    carta.scrollIntoView({block:'start'});
-  }
   let inicio;
   boton.onpointerdown = evento => {
     inicio = evento.clientX;
@@ -777,5 +799,9 @@ if (document.querySelector('.valle .hoja img')) {
   };
   boton.onpointercancel = boton.onpointerup = () => {inicio = undefined};
   boton.onclick = abrir;
-  audio.addEventListener('ended', () => boton.remove(), {once:true});
+  // Evita que el controlador antiguo de cada HTML arranque otra apertura.
+  audio.addEventListener('ended', evento=>{
+    evento.stopImmediatePropagation();
+    abrir();
+  },true);
 })();
