@@ -674,7 +674,7 @@
     .valle .desplegable,.valle .enrollado{margin:0 9%;background:${papelFondo};border-radius:0;box-shadow:inset 1px 0 #80562d,inset -1px 0 #80562d}
 
     #carta.valle .enrollado{display:none}
-    #carta.valle .desplegable{height:5cqw;overflow:visible;clip-path:inset(-4cqw -11cqw)}
+    #carta.valle .desplegable{height:5cqw;overflow:visible;clip-path:inset(-2.2cqw -11cqw)}
     #carta.valle .rodillo{z-index:8}
     #carta.valle .boton{z-index:9}
     #carta.valle:not(.ver) .hoja{visibility:hidden}
@@ -738,30 +738,42 @@ if (document.querySelector('.valle .hoja img')) {
       boton.remove();
       carta.tabIndex=-1;
       carta.focus({preventScroll:true});
-      carta.scrollIntoView({block:'nearest'});
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)carta.scrollIntoView({block:'start'});
     }
     const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reducir){
-      const imgs=Array.from(hoja.querySelectorAll('img'),img=>{
-        img.loading='eager';
-        if(!img.complete)return img.decode().catch(()=>{});
-      });
-      await Promise.all([pausa(480),Promise.race([Promise.all(imgs),pausa(4500)])]);
-      carta.classList.add('soltar');
-      await pausa(290);
-    }
-
-    // El papel conserva su escala. Los cilindros descubren ambas mitades a la vez.
-    if(!reducir){
-      const cerrado=panel.getBoundingClientRect().height;
-      const origen=scrollY, margen=Math.max(0,carta.getBoundingClientRect().top-12);
-      // Margen suficiente para mantener el centro incluso si la página cabe en pantalla.
-      const espacio=innerHeight-carta.getBoundingClientRect().bottom;
-      if(espacio>38)carta.style.marginBottom=espacio+'px';
       const eventos=['wheel','touchstart','pointerdown','keydown'];
       let seguir=true;
       const detener=()=>{seguir=false};
       eventos.forEach(ev=>window.addEventListener(ev,detener,{passive:true}));
+      const rect=carta.getBoundingClientRect(),antes=scrollY;
+      const distancia=rect.top+rect.height/2-innerHeight/2;
+      const centrar=new Promise(fin=>{
+        if(Math.abs(distancia)<14){fin();return;}
+        const destino=Math.max(0,antes+distancia);
+        carta.style.marginBottom=Math.max(38,(innerHeight-rect.height)/2+4)+'px';
+        const inicio=performance.now();
+        function paso(t){
+          const x=Math.min(1,Math.max(0,(t-inicio)/460));
+          if(seguir)window.scrollTo(0,antes+(destino-antes)*x*x*(3-2*x));
+          if(x<1&&seguir)requestAnimationFrame(paso);else fin();
+        }
+        requestAnimationFrame(paso);
+      });
+      const imgs=Array.from(hoja.querySelectorAll('img'),img=>{
+        img.loading='eager';
+        if(!img.complete)return img.decode().catch(()=>{});
+      });
+      await Promise.all([centrar,pausa(650),Promise.race([Promise.all(imgs),pausa(4500)])]);
+      carta.classList.add('soltar');
+      await pausa(290);
+
+    // El papel conserva su escala. Los cilindros descubren ambas mitades a la vez.
+      const cerrado=panel.getBoundingClientRect().height;
+      const origen=scrollY, margen=Math.max(0,carta.getBoundingClientRect().top-12);
+      // Margen suficiente para mantener el centro incluso si la página cabe en pantalla.
+      const espacio=innerHeight-carta.getBoundingClientRect().bottom;
+      carta.style.marginBottom=Math.max(38,espacio)+'px';
       carta.classList.add('ver','desenrollando');
       await new Promise(fin=>{
         let inicio;
@@ -771,7 +783,7 @@ if (document.querySelector('.valle .hoja img')) {
           const p=x*x*(3-2*x);
           const extension=(hoja.offsetHeight-cerrado)*p;
           panel.style.height=(cerrado+extension)+'px';
-          if(espacio>38)carta.style.marginBottom=Math.max(38,espacio-extension/2)+'px';
+          carta.style.marginBottom=Math.max(38,espacio-extension+Math.min(margen,extension/2))+'px';
           // Compensar media apertura en la ventana sin tapar la primera línea de cartas largas.
           if(seguir&&margen>0)window.scrollTo(0,origen+Math.min(margen,extension/2));
           if(x<1)requestAnimationFrame(fotograma);else fin();

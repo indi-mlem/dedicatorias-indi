@@ -29,9 +29,9 @@
 <script>
   // Actualizar una vez la copia de las páginas que mantienen el enlace antiguo.
   try {
-    if(!sessionStorage.getItem('pergamino129')) {
+    if(!sessionStorage.getItem('pergamino133')) {
       fetch('editor.js?v=7f6a0cc7',{cache:'reload'}).then(r=>r.ok?r.text():'').then(js=>{
-        if(js.includes('desenrollando'))sessionStorage.setItem('pergamino129','1');
+        if(js.includes('const centrar='))sessionStorage.setItem('pergamino133','1');
       }).catch(()=>{});
     }
   } catch {}
