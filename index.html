@@ -126,17 +126,17 @@
 </style>
 <script>
   try {
-    if(!sessionStorage.getItem('cartas237')){
-      Promise.all(['Juan-carta.webp','juan.html?v=234','juan.html?v=236','abuelo-enrique.html?v=224'].map(url=>fetch(url,{cache:'reload'}))).then(res=>{
-        if(res.every(r=>r.ok))sessionStorage.setItem('cartas237','1')
+    if(!sessionStorage.getItem('cartas238')){
+      Promise.all(['juan.html?v=237','juan.html','juan.html?v=234','juan.html?v=236','abuelo-enrique.html?v=224'].map(url=>fetch(url,{cache:'reload'}))).then(res=>{
+        if(res.every(r=>r.ok))sessionStorage.setItem('cartas238','1')
       }).catch(()=>{})
     }
   } catch {}
   // Actualizar una vez la copia de las páginas que mantienen el enlace antiguo.
   try {
-    if(!sessionStorage.getItem('pergamino233')) {
-      Promise.all(['7f6a0cc7','tinta137','roll133','roll129'].map(v=>fetch('editor.js?v='+v,{cache:'reload'}))).then(res=>res[0]).then(r=>r.ok?r.text():'').then(js=>{
-        if(js.includes('fondoIndira233'))sessionStorage.setItem('pergamino233','1');
+    if(!sessionStorage.getItem('pergamino238')) {
+      Promise.all(['7f6a0cc7','tinta137','roll133','roll129','234','237'].map(v=>fetch('editor.js?v='+v,{cache:'reload'}))).then(res=>res[0]).then(r=>r.ok?r.text():'').then(js=>{
+        if(js.includes('fondoIndira238'))sessionStorage.setItem('pergamino238','1');
       }).catch(()=>{});
     }
   } catch {}
@@ -155,7 +155,7 @@
   </div></div>
   <div class="rejilla" id="rejilla">
     <div class="col">
-      <a class="t" data-r="0.562" href="abuelo-enrique.html?v=237"><img alt="Abuelo Enrique" src="enrique-familia.webp" width="2048" height="1151"><span>Abuelo Enrique</span></a><a class="t" data-r="1.776" href="juan.html?v=237"><img alt="Juan" src="juan-01.webp" width="1028" height="1826"><span>Juan</span></a><a class="t" data-r="1.329" href="tio-carlos.html"><img alt="Tío Carlos" src="carlos-barbacoa.webp" width="1374" height="1826"><span>Tío Carlos</span></a><a class="t" data-r="1.329" href="maca.html"><img alt="Maca" src="maca-grupo.webp" width="1374" height="1826"><span>Maca</span></a><a class="t" data-r="1.333" href="papa.html"><img alt="Iván Jesús (Papá)" src="papa-foto1.webp"><span>Iván Jesús (Papá)</span></a>
+      <a class="t" data-r="0.562" href="abuelo-enrique.html?v=238"><img alt="Abuelo Enrique" src="enrique-familia.webp" width="2048" height="1151"><span>Abuelo Enrique</span></a><a class="t" data-r="1.776" href="juan.html?v=238"><img alt="Juan" src="juan-01.webp" width="1028" height="1826"><span>Juan</span></a><a class="t" data-r="1.329" href="tio-carlos.html"><img alt="Tío Carlos" src="carlos-barbacoa.webp" width="1374" height="1826"><span>Tío Carlos</span></a><a class="t" data-r="1.329" href="maca.html"><img alt="Maca" src="maca-grupo.webp" width="1374" height="1826"><span>Maca</span></a><a class="t" data-r="1.333" href="papa.html"><img alt="Iván Jesús (Papá)" src="papa-foto1.webp"><span>Iván Jesús (Papá)</span></a>
       <a class="t" data-r="0.75" href="mandy.html?v=224"><img alt="Mandy" src="mandy-foto4.webp" data-cover-crop="[0.1629,0.1786,0.5533,0.5535]"><span>Mandy</span></a>
 <a class="t" data-r="1.155" href="david-bermejo.html?perfil=2"><img src="david-bermejo.webp" alt="David Bermejo"><span>David Bermejo</span></a>
 <a class="t" data-r="1.333" href="travis.html"><img alt="Travis" src="travis-foto1.webp"><span>Travis</span></a><a class="t" data-r="0.75" href="susana-y-esteban.html?acuarela=1"><img alt="Susana y Esteban" src="susana-esteban-foto.webp"><span>Susana y Esteban</span></a>

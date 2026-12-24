@@ -1,4 +1,4 @@
-// fondoIndira233
+// fondoIndira238
 (() => {
   const base = new URL('.',document.currentScript.src).href;
   const style = document.createElement('style');
@@ -14,8 +14,19 @@
     main .todas:hover,main .todas:focus-visible {text-decoration:underline;text-underline-offset:4px}
     main .fila {text-align:center}
     main .puntos i {background:#622d15}
+
+    @font-face{font-family:Almendra;src:url("${base}Almendra-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+    main h1,main > p{font-family:Almendra,Georgia,serif;color:#48200c;text-wrap:balance;text-shadow:0 1px 3px #ffdda6}
+    main h1{font-size:clamp(1.48rem,7.3vw,2rem);font-variant:small-caps;line-height:1.12;margin:14px 0 5px}
+    main > p{font-size:1.18rem;line-height:1.2;opacity:1;margin-bottom:14px}
+    main #c.carrusel{background:none;box-shadow:none;border-radius:0;height:min(54svh,115vw,480px)}
+    #c .slide{padding:10px 6px 15px;background:none}
+    #c .slide::before,#c .slide::after{content:none}
+    #c .slide :is(img,canvas){--rail:clamp(8px,2.4vw,11px);border:var(--rail) solid transparent;border-image:url("${base}marco.svg") 76 / calc(var(--rail) * 3.8) stretch;border-radius:0!important;box-shadow:0 3px 4px #54240c45,0 7px 13px #692d1029;box-sizing:border-box;object-fit:contain}
+    main .puntos{flex-wrap:wrap;margin:2px 0 10px}
   `;
   document.head.appendChild(style);
+  document.querySelectorAll('main h1').forEach(h=>{if(h.textContent.includes('🎂'))h.textContent=h.textContent.replace(/🎂️?\s*/gu,'')});
 })();
 /* Cuatro toques abren el editor. Los ajustes locales se pueden exportar como JSON. */
 (function () {
