@@ -1,4 +1,4 @@
-// fondoIndira244
+// fondoIndira246
 (() => {
   const base = new URL('.',document.currentScript.src).href;
 
@@ -892,60 +892,53 @@ if (document.querySelector('.valle .hoja img')) {
 
 ;(()=>{
 const c=document.querySelector('#c.carrusel');
-if(!c)return;
-const slides=[...c.querySelectorAll('.slide')],n=slides.length;
-if(n<2)return;
-Object.assign(c.style,{touchAction:'pan-y pinch-zoom',overflowX:'hidden',userSelect:'none',webkitUserSelect:'none'});
+if(!c||c.querySelectorAll('.slide').length<2)return;
+// Keep native touch scrolling and snapping. Only wrap a swipe begun at an edge.
+Object.assign(c.style,{overflowX:'auto',touchAction:'auto',overscrollBehaviorX:'contain',scrollSnapType:'x mandatory',userSelect:'none',webkitUserSelect:'none'});
 c.tabIndex=0;
-let drag,busy=false,lastWheel=-Infinity;
-const mod=x=>(x+n)%n;
-const current=()=>mod(Math.round(c.scrollLeft/c.clientWidth));
-function shift(i,d,x){
- const j=mod(i+d);
- slides[i].style.transform='translateX('+x+'px)';
- slides[j].style.transform='translateX('+((i+d-j)*c.clientWidth+x)+'px)';
+const count=()=>c.querySelectorAll('.slide').length;
+const index=()=>Math.max(0,Math.min(count()-1,Math.round(c.scrollLeft/c.clientWidth)));
+const edge=()=>c.scrollLeft<=2?-1:c.scrollLeft>=c.scrollWidth-c.clientWidth-2?1:0;
+function step(dir){
+ const n=count(),target=index()+dir,wrap=target<0||target>=n;
+ if(n<2)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const i=(target+n)%n;
+ if(wrap||reduce)c.scrollLeft=i*c.clientWidth;
+ else c.scrollTo({left:i*c.clientWidth,behavior:'smooth'});
+ if(wrap&&!reduce&&c.animate)c.animate([{opacity:.74,transform:'translateX('+dir*12+'px)'},{opacity:1,transform:'none'}],{duration:170,easing:'ease-out'});
 }
-function settle(i,d,x,go){
- busy=true;
- const start=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:245;
- const tick=t=>{
- const p=duration?Math.min(1,Math.max(0,(t-start)/duration)):1;
- shift(i,d,x+((go?-d*c.clientWidth:0)-x)*(1-(1-p)**3));
- if(p<1)return requestAnimationFrame(tick);
- slides[i].style.transform=slides[mod(i+d)].style.transform='';
- c.scrollTo({left:mod(i+(go?d:0))*c.clientWidth,behavior:'instant'});
- busy=false;
- };
- requestAnimationFrame(tick);
+let touch,mouse,lastWheel=-Infinity;
+function release(start,p,native){
+ if(!start||!p)return;
+ const dx=start.x-p.clientX,dy=start.y-p.clientY,dir=Math.sign(dx);
+ if(Math.abs(dx)<Math.max(27,Math.abs(dy)*1.25))return;
+ if(!native||start.edge===dir&&edge()===dir)step(dir);
 }
+c.addEventListener('touchstart',e=>{
+ const p=e.touches[0];
+ touch=e.touches.length===1?{x:p.clientX,y:p.clientY,edge:edge()}:null;
+},{passive:true});
+c.addEventListener('touchend',e=>{
+ const start=touch;touch=null;
+ if(!e.touches.length)release(start,e.changedTouches[0],true);
+},{passive:true});
+c.addEventListener('touchcancel',()=>touch=null,{passive:true});
 c.addEventListener('dragstart',e=>e.preventDefault());
 c.addEventListener('pointerdown',e=>{
- if(busy||!e.isPrimary||e.button!==0)return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,i:current(),dx:0};
+ if(e.pointerType!=='mouse'||e.button!==0)return;
+ mouse={x:e.clientX,y:e.clientY};c.setPointerCapture(e.pointerId);
 });
-c.addEventListener('pointermove',e=>{
- if(drag?.id!==e.pointerId)return;
- const x=e.clientX-drag.x;
- if(!drag.d&&Math.abs(x)<Math.max(6,Math.abs(e.clientY-drag.y)))return;
- if(!drag.d){c.setPointerCapture(e.pointerId);c.scrollTo({left:drag.i*c.clientWidth,behavior:'instant'})}
- const d=x<0?1:-1;
- if(drag.d&&drag.d!==d)slides[mod(drag.i+drag.d)].style.transform='';
- drag.d=d;drag.dx=Math.max(-c.clientWidth,Math.min(x,c.clientWidth));shift(drag.i,d,drag.dx);
+c.addEventListener('pointerup',e=>{
+ if(e.pointerType==='mouse'){release(mouse,e,false);mouse=null}
 });
-function end(e){
- if(drag?.id!==e.pointerId)return;
- const {i,d,dx}=drag;drag=null;
- if(d)settle(i,d,dx,e.type==='pointerup'&&Math.abs(dx)>Math.min(55,c.clientWidth*.14));
-}
-for(const type of ['pointerup','pointercancel','lostpointercapture'])c.addEventListener(type,end);
+c.addEventListener('lostpointercapture',e=>{if(e.pointerType==='mouse')mouse=null});
 c.addEventListener('keydown',e=>{
- if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
- e.preventDefault();if(!busy&&!drag)settle(current(),e.key==='ArrowRight'?1:-1,0,true);
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
 });
 c.addEventListener('wheel',e=>{
- if(Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
+ if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY))return;
  e.preventDefault();
- if(!busy&&!drag&&performance.now()-lastWheel>280)settle(current(),Math.sign(e.deltaX),0,true);
- lastWheel=performance.now();
+ const now=performance.now();if(now-lastWheel>160)step(Math.sign(e.deltaX));lastWheel=now;
 },{passive:false});
 })();
