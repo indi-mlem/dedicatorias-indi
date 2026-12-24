@@ -74,7 +74,9 @@
   <div class="fila"><a class="todas" href="./">← Todas las dedicatorias</a></div>
   
   
-  <h1>🎂 Feliz cumpleaños, Indi</h1>
+  <div class="marco">
+    <div class="carrusel" id="c" data-slug="david-bermejo" data-portada="david-bermejo.webp"><div class="slide"><img src="david-bermejo.webp" data-f="david-bermejo.webp" data-orig="david-bermejo.webp" alt="Foto de David Bermejo" decoding="async"></div></div>
+  </div><div class="puntos"><i></i></div><h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Soy David Bermejo, y esta es mi dedicatoria.</p>
   
   <section class="carta" id="carta">
@@ -135,7 +137,7 @@
     carta.classList.add('ver');vent0.style.height='auto';
   }
   if('mediaSession' in navigator){
-    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de David Bermejo',artist:'Feliz cumpleaños, Indi',artwork:[]});
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de David Bermejo',artist:'Feliz cumpleaños, Indi',artwork:[{src:"david-bermejo.webp"}]});
   }
 })();
 </script>
