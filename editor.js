@@ -678,7 +678,7 @@
     #carta.valle .rodillo{z-index:8}
     #carta.valle .boton{z-index:9}
     #carta.valle:not(.ver) .hoja{visibility:hidden}
-    #carta.valle.desenrollando .hoja{top:50%;transform:translateY(-50%)}
+    #carta.valle.desenrollando .hoja{top:var(--desfase,0px)}
     #carta.valle .hoja img{transition:none}
     #carta.valle .desplegable::before,#carta.valle .desplegable::after{z-index:4}
     .valle .hoja{background:transparent;padding:16% 4.1% 25%;isolation:isolate}
@@ -774,6 +774,12 @@ if (document.querySelector('.valle .hoja img')) {
       // Margen suficiente para mantener el centro incluso si la página cabe en pantalla.
       const espacio=innerHeight-carta.getBoundingClientRect().bottom;
       carta.style.marginBottom=Math.max(38,espacio)+'px';
+      // Posición relativa sin transform: mantiene la tinta mezclada con el papel.
+      const colocar=(alto,completo)=>{
+        panel.style.height=alto+'px';
+        hoja.style.setProperty('--desfase',(alto-completo)/2+'px');
+      };
+      colocar(cerrado,hoja.offsetHeight);
       carta.classList.add('ver','desenrollando');
       await new Promise(fin=>{
         let inicio;
@@ -781,8 +787,8 @@ if (document.querySelector('.valle .hoja img')) {
           if(inicio===undefined)inicio=t;
           const x=Math.min(1,(t-inicio)/2600);
           const p=x*x*(3-2*x);
-          const extension=(hoja.offsetHeight-cerrado)*p;
-          panel.style.height=(cerrado+extension)+'px';
+          const completo=hoja.offsetHeight,extension=(completo-cerrado)*p;
+          colocar(cerrado+extension,completo);
           carta.style.marginBottom=Math.max(38,espacio-extension+Math.min(margen,extension/2))+'px';
           // Compensar media apertura en la ventana sin tapar la primera línea de cartas largas.
           if(seguir&&margen>0)window.scrollTo(0,origen+Math.min(margen,extension/2));
@@ -794,6 +800,7 @@ if (document.querySelector('.valle .hoja img')) {
     }
     carta.classList.add('ver');
     carta.classList.remove('desenrollando');
+    hoja.style.removeProperty('--desfase');
     panel.style.height='auto';
   }
   if(!audio||!carta.hidden){
