@@ -1,6 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
+<!doctype html>
+<html lang="es"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Una dedicatoria de Lazar Bukumirovic</title>
@@ -73,9 +72,9 @@
 <main>
   <div class="fila"><a class="todas" href="../">← Todas las dedicatorias</a></div>
   <div class="marco">
-    <div class="carrusel" id="c" data-slug="lazar-bukumirovic" data-portada="Lazar Bukumirovic.jpg">
+    <div class="carrusel" id="c" data-slug="lazar-bukumirovic" data-portada="lazar-indira.webp"><div class="slide"><img src="lazar-indira.webp" data-f="lazar-indira.webp" data-orig="lazar-indira.webp" alt="Lazar e Indira en la mesa" decoding="async"></div>
       <div class="slide"><img src="foto1.jpg?v=cda3605b" data-f="Lazar Bukumirovic.jpg" data-orig="orig/foto1.jpg" alt="Foto de Lazar Bukumirovic" decoding="async"></div>
-    </div>
+    </div><div class="puntos"><i></i><i></i></div>
   </div>
 
   <h1>🎂 Feliz cumpleaños, Indi</h1>
@@ -139,10 +138,25 @@
     carta.classList.add('ver');vent0.style.height='auto';
   }
   if('mediaSession' in navigator){
-    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Lazar Bukumirovic',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpg'}]});
+    navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Lazar Bukumirovic',artist:'Feliz cumpleaños, Indi',artwork:[{src:'lazar-indira.webp'}]});
   }
 })();
 </script>
 <script src="../editor.js?v=7f6a0cc7"></script>
-</body>
-</html>
+
+
+<script>
+for (const [file, x, y, width, height] of [["lazar-indira.webp",210,445,780,830]]) {
+  const img = document.querySelector('#c img[data-f="' + file + '"]');
+  const applyFrame = () => {
+    if (img.getAttribute('src') !== file || !img.naturalWidth) return;
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(img, x, y, width, height, 0, 0, width, height);
+    img.src = canvas.toDataURL('image/webp', 0.96);
+  };
+  img.addEventListener('load', applyFrame);
+  applyFrame();
+}
+</script></body></html>
