@@ -66,6 +66,12 @@
   .mariq::after{content:"";position:absolute;right:-5px;top:4px;width:8px;height:8px;border-radius:50%;background:#1b1b1b}
   .carta.ver .mariq{animation:camina 2.6s ease-out 4.3s both,patitas .22s linear 4.3s 12}
   @media (prefers-reduced-motion:reduce){.enrollado,.hoja img,.cinta,.boton{transition:none}.carta.ver .mariq{animation:none;opacity:1}}
+
+  #carta.valle .hoja a.manuscrito, #carta .hoja a.manuscrito img{mix-blend-mode:normal;display:block;cursor:zoom-in}
+  #ampliada{width:min(96vw,1280px);max-width:96vw;padding:0;border:1px solid #8e491f;background:#ffe4b2 url("atardecer-pergamino.webp") center/cover;color:#50260c}
+  #ampliada::backdrop{background:#251308cf}
+  #ampliada img{display:block;width:100%;max-height:82svh;object-fit:contain}
+  #ampliada button{cursor:pointer;background:transparent;color:inherit;border:0;padding:10px 24px;font:1.15rem Almendra,Georgia,serif}
 </style>
 </head>
 <body>
@@ -81,13 +87,64 @@
   <section class="carta" id="carta" hidden="">
     <div class="rodillo t"></div>
     <div class="enrollado"></div>
-    <div class="desplegable"><div class="hoja"><a href="Juan-carta.webp"><img src="Juan-carta.webp" alt="Dedicatoria escrita a mano por Juan"></a></div></div>
+    <div class="desplegable"><div class="hoja"><a class="manuscrito" href="Juan-tinta.png"><img src="Juan-tinta.png" alt="Dedicatoria escrita a mano por Juan"></a></div></div>
     <div class="rodillo b"></div>
     <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
   </section>
 
   
-</main>
+</main><dialog id="ampliada" aria-label="Carta de Juan">
+  <img alt="Carta manuscrita de Juan para Indira">
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+<script>
+(() => {
+  const nota=document.querySelector('.manuscrito img'), ver=nota.parentElement;
+  const dialogo=document.getElementById('ampliada');
+  ver.addEventListener('click',e=>{
+    if(!dialogo.showModal) return;
+    e.preventDefault();
+    dialogo.querySelector('img').src=nota.src;
+    dialogo.showModal();
+  });
+  dialogo.addEventListener('click',e=>{if(e.target===dialogo)dialogo.close()});
+    // Preserve every handwritten stroke at camera resolution. The transparent
+  // fallback also works if a browser disallows canvas pixel access.
+  const foto=new Image();
+  foto.onload=()=>{
+    if(foto.naturalWidth!==1600||foto.naturalHeight!==1159)return;
+    const lienzo=document.createElement('canvas');
+    const w=lienzo.width=foto.naturalWidth,h=lienzo.height=foto.naturalHeight;
+    const ctx=lienzo.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(foto,0,0);
+    const pix=ctx.getImageData(0,0,w,h), d=pix.data;
+    const a=new Uint8ClampedArray(w*h);
+    for(let i=0;i<a.length;i++){
+      const l=(d[i*4]+2*d[i*4+1]+d[i*4+2])/4;
+      a[i]=(147-l)*5.8;
+    }
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+      const i=y*w+x,j=i*4;
+      const firma=x>=895 && y>=905, sol=firma && x>=1141;
+      d[j]=sol?242:firma?22:0;
+      d[j+1]=sol?105:firma?72:0;
+      d[j+2]=sol?0:firma?165:0;
+      d[j+3]=x<68||x>1540||y<53||y>1110?0:Math.min(a[i],a[i-w]+a[i+w]+a[i-1]+a[i+1]);
+    }
+    ctx.putImageData(pix,0,0);
+    ctx.clearRect(0,0,w,2);ctx.clearRect(0,h-2,w,2);
+    ctx.clearRect(0,0,2,h);ctx.clearRect(w-2,0,2,h);
+    lienzo.toBlob(blob=>{
+      if(!blob)return;
+      const url=URL.createObjectURL(blob);
+      nota.src=ver.href=url;
+      if(dialogo.open)dialogo.querySelector('img').src=url;
+    });
+  };
+  foto.src='Juan-carta.webp';
+
+})();
+</script>
 <script>
 (function(){
   var c=document.getElementById('c'),pts=document.querySelectorAll('.puntos i'),n=pts.length;
