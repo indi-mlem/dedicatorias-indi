@@ -134,9 +134,9 @@
   } catch {}
   // Actualizar una vez la copia de las páginas que mantienen el enlace antiguo.
   try {
-    if(!sessionStorage.getItem('pergamino246')) {
+    if(!sessionStorage.getItem('pergamino247')) {
       Promise.all(['7f6a0cc7','tinta137','roll133','roll129','234','237','238','239','244','6e9eede9-93'].map(v=>fetch('editor.js?v='+v,{cache:'reload'}))).then(res=>res[0]).then(r=>r.ok?r.text():'').then(js=>{
-        if(js.includes('fondoIndira246'))sessionStorage.setItem('pergamino246','1');
+        if(js.includes('fondoIndira247'))sessionStorage.setItem('pergamino247','1');
       }).catch(()=>{});
     }
   } catch {}
