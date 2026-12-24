@@ -9,8 +9,23 @@
   main{max-width:520px;margin:0 auto;padding:18px 14px 28px}
   h1{font-size:1.5rem;margin:6px 0 4px}
   p{margin:0 0 16px;font-size:.92rem;opacity:.75}
-  .titulo{font-size:2.6rem;font-weight:800;line-height:1.05;margin:22px 0 0;letter-spacing:-.01em;text-wrap:balance}
-  .sub{font-size:1.2rem;opacity:.85;margin:26px 0 22px;font-style:italic}
+  .saludo {
+    display:grid;
+    align-content:center;
+    justify-items:center;
+    gap:clamp(14px,4vw,21px);
+    min-height:clamp(158px,47vw,224px);
+    margin:4px 0 16px;
+    padding:32px 22px;
+    border-radius:10px;
+    color:#4d210f;
+    background:#f7ce8c url("atardecer-pergamino.webp") center / 100% 100% no-repeat;
+    box-shadow:0 6px 16px rgba(111,54,24,.18);
+  }
+  .saludo .titulo,.saludo .sub { margin:0; opacity:1; }
+  .saludo .titulo { width:min(88%,382px); }
+  .saludo .sub { width:min(85%,350px); }
+  .saludo img { display:block; width:100%; height:auto; }
   .rejilla{display:flex;gap:12px;align-items:flex-start}
   .col{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
   .t{display:block;text-decoration:none;color:inherit;background:#0b0b0b;border-radius:6px;padding:7px 7px 0;box-shadow:0 6px 16px rgba(0,0,0,.3)}
@@ -39,8 +54,10 @@
 </head>
 <body>
 <main>
-  <h1 class="titulo">Indi, te queremos</h1>
-  <p class="sub">y tenemos un mensaje para ti</p>
+  <header class="saludo">
+    <h1 class="titulo"><img src="indi-titulo.png" alt="Indi, te queremos"></h1>
+    <p class="sub"><img src="indi-subtitulo.png" alt="y tenemos una dedicatoria para ti"></p>
+  </header>
   <div class="buscar"><div class="caja" id="caja">
     <svg viewBox="0 0 24 24" fill="none" stroke="#3b2a20" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
     <input id="q" type="search" placeholder="Buscar por nombre…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Buscar participante">
