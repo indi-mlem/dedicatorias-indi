@@ -3,7 +3,7 @@
   if (!tiles.length) return;
 
   // Read the same defaults and local selections that the gallery editor uses.
-  const settings = fetch('editor.js?v=7f6a0cc7', { cache: 'reload' })
+  const settings = fetch('editor.js?v=273', { cache: 'reload' })
     .then(response => {
       if (!response.ok) throw new Error('No se pudo leer el editor');
       return response.text();
