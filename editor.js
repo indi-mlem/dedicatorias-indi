@@ -1,4 +1,4 @@
-// fondoIndira238
+// fondoIndira239
 (() => {
   const base = new URL('.',document.currentScript.src).href;
   const style = document.createElement('style');
@@ -756,119 +756,136 @@ if (document.querySelector('.valle .hoja img')) {
   const panel=carta?.querySelector('.desplegable'), hoja=panel?.querySelector('.hoja');
   if(!hoja)return;
   const audio=document.getElementById('aud');
-  let boton, iniciada=false;
+  const manual=audio && carta.hidden;
+  const css=document.createElement('style');
+  css.textContent=`
+    .abrir-pergamino{display:block;width:100%;margin:12px auto 0;padding:9px 0;min-height:48px;appearance:none;border:0;border-radius:0;box-shadow:none;background:none;color:#492009;font:small-caps 700 clamp(1.15rem,5.6vw,1.42rem)/1.22 Almendra,Georgia,serif;text-shadow:0 1px 3px #ffe2af;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y pinch-zoom;-webkit-tap-highlight-color:transparent}
+    .abrir-pergamino:active{cursor:grabbing}
+    .abrir-pergamino:focus-visible{outline:2px solid #814021;outline-offset:2px}
+    .abrir-pergamino i{display:inline-block;font:normal 1em Georgia,serif;margin-left:8px}
+    .abrir-pergamino + #carta.valle{margin-top:5px}
+    #carta.valle .boton{transition:none;transform:none}
+    #carta.valle.en-gesto .boton{display:block}
+    #carta.valle.en-gesto .desplegable{pointer-events:none}
+    #carta.valle.en-gesto{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+  `;
+  document.head.append(css);
+  const reducido=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sello=carta.querySelector('.boton');
   carta.classList.remove('ver');
+  carta.classList.add('en-gesto');
+  carta.hidden=false;
   panel.style.height='5cqw';
-  const pausa=ms=>new Promise(fin=>setTimeout(fin,ms));
-  async function abrir(){
-    if(iniciada)return;
-    iniciada=true;
-    carta.hidden=false;
-    if(boton){
-      boton.remove();
-      carta.tabIndex=-1;
-      carta.focus({preventScroll:true});
-      if(matchMedia('(prefers-reduced-motion: reduce)').matches)carta.scrollIntoView({block:'start'});
+  panel.inert=true;
+  hoja.querySelectorAll('img').forEach(im=>im.loading='eager');
+  let boton,mano,estado=0,fin=false,animando=false,automatico=false;
+  const limite=x=>Math.min(1,Math.max(0,x));
+  const suave=x=>x*x*(3-2*x);
+  function mostrar(p){
+    estado=limite(p);
+    const levantar=suave(limite(estado/.28));
+    if(sello){
+      sello.style.opacity=1-suave(limite((estado-.14)/.14));
+      if(!reducido)sello.style.transform='translate('+8*levantar+'px,'+(-15*levantar)+'px) rotate('+6*levantar+'deg) scale('+(1+.055*levantar)+')';
     }
-    const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!reducir){
-      const eventos=['wheel','touchstart','pointerdown','keydown'];
-      let seguir=true;
-      const detener=()=>{seguir=false};
-      eventos.forEach(ev=>window.addEventListener(ev,detener,{passive:true}));
-      const rect=carta.getBoundingClientRect(),antes=scrollY;
-      const distancia=rect.top+rect.height/2-innerHeight/2;
-      const centrar=new Promise(fin=>{
-        if(Math.abs(distancia)<14){fin();return;}
-        const destino=Math.max(0,antes+distancia);
-        carta.style.marginBottom=Math.max(38,(innerHeight-rect.height)/2+4)+'px';
-        const inicio=performance.now();
-        function paso(t){
-          const x=Math.min(1,Math.max(0,(t-inicio)/460));
-          if(seguir)window.scrollTo(0,antes+(destino-antes)*x*x*(3-2*x));
-          if(x<1&&seguir)requestAnimationFrame(paso);else fin();
-        }
-        requestAnimationFrame(paso);
-      });
-      const imgs=Array.from(hoja.querySelectorAll('img'),img=>{
-        img.loading='eager';
-        if(!img.complete)return img.decode().catch(()=>{});
-      });
-      await Promise.all([centrar,pausa(650),Promise.race([Promise.all(imgs),pausa(4500)])]);
-      carta.classList.add('soltar');
-      await pausa(290);
-
-    // El papel conserva su escala. Los cilindros descubren ambas mitades a la vez.
-      const cerrado=panel.getBoundingClientRect().height;
-      const origen=scrollY, margen=Math.max(0,carta.getBoundingClientRect().top-12);
-      // Margen suficiente para mantener el centro incluso si la página cabe en pantalla.
-      const espacio=innerHeight-carta.getBoundingClientRect().bottom;
-      carta.style.marginBottom=Math.max(38,espacio)+'px';
-      // Posición relativa sin transform: mantiene la tinta mezclada con el papel.
-      const colocar=(alto,completo)=>{
-        panel.style.height=alto+'px';
-        hoja.style.setProperty('--desfase',(alto-completo)/2+'px');
-      };
-      colocar(cerrado,hoja.offsetHeight);
-      carta.classList.add('ver','desenrollando');
-      await new Promise(fin=>{
-        let inicio;
-        function fotograma(t){
-          if(inicio===undefined)inicio=t;
-          const x=Math.min(1,(t-inicio)/2600);
-          const p=x*x*(3-2*x);
-          const completo=hoja.offsetHeight,extension=(completo-cerrado)*p;
-          colocar(cerrado+extension,completo);
-          carta.style.marginBottom=Math.max(38,espacio-extension+Math.min(margen,extension/2))+'px';
-          // Compensar media apertura en la ventana sin tapar la primera línea de cartas largas.
-          if(seguir&&margen>0)window.scrollTo(0,origen+Math.min(margen,extension/2));
-          if(x<1)requestAnimationFrame(fotograma);else fin();
-        }
-        requestAnimationFrame(fotograma);
-      });
-      eventos.forEach(ev=>window.removeEventListener(ev,detener));
-    }
-    carta.classList.add('ver');
-    carta.classList.remove('desenrollando');
-    hoja.style.removeProperty('--desfase');
-    panel.style.height='auto';
+    const avance=limite((estado-.28)/.72);
+    carta.classList.toggle('ver',avance>0);
+    carta.classList.toggle('desenrollando',avance>0);
+    const alto=hoja.offsetHeight,cerrado=carta.clientWidth*.05;
+    const visible=cerrado+(alto-cerrado)*avance;
+    panel.style.height=visible+'px';
+    hoja.style.setProperty('--desfase',(visible-alto)/2+'px');
+    if(boton)boton.style.opacity=1-.86*avance;
   }
-  if(!audio||!carta.hidden){
+  function terminar(){
+    fin=true;
+    panel.inert=false;
+    panel.style.height='auto';
+    hoja.style.removeProperty('--desfase');
+    carta.classList.add('ver');
+    carta.classList.remove('desenrollando','en-gesto');
+    if(boton){
+      const enfocado=document.activeElement===boton;
+      boton.remove();
+      if(enfocado){carta.tabIndex=-1;carta.focus({preventScroll:true})}
+    }
+  }
+  function continuar(abrir,pausa=0){
+    if(fin||animando)return;
+    animando=true;
+    const desde=estado,hasta=abrir?1:0;
+    const duracion=reducido?0:(abrir?2950:750)*Math.abs(hasta-desde);
+    const inicio=performance.now()+(reducido?0:pausa);
+    let seguir=abrir&&!reducido;
+    const detener=()=>seguir=false;
+    const eventos=['wheel','touchstart','pointerdown','keydown'];
+    eventos.forEach(ev=>window.addEventListener(ev,detener,{passive:true}));
+    const y=window.scrollY;
+    function paso(t){
+      const x=duracion?limite((t-inicio)/duracion):1;
+      mostrar(desde+(hasta-desde)*suave(x));
+      if(seguir){
+        const r=carta.getBoundingClientRect();
+        const extra=Math.max(0,r.top+window.scrollY-y-Math.max(14,(innerHeight-r.height)/2));
+        window.scrollTo(0,y+extra*suave(limite(x*2.5)));
+      }
+      if(x<1)return requestAnimationFrame(paso);
+      eventos.forEach(ev=>window.removeEventListener(ev,detener));
+      animando=false;
+      if(abrir)terminar();
+      else if(automatico)continuar(true,450);
+    }
+    requestAnimationFrame(paso);
+  }
+  if(!manual){
     if('IntersectionObserver' in window){
-      const observador=new IntersectionObserver(entries=>{
-        if(entries.some(e=>e.isIntersecting)){observador.disconnect();abrir();}
-      },{threshold:.35});
-      observador.observe(carta);
-    }else abrir();
+      const obs=new IntersectionObserver(items=>{
+        if(items.some(e=>e.isIntersecting)){obs.disconnect();continuar(true,800)}
+      },{threshold:.8});
+      obs.observe(carta);
+    }else continuar(true,800);
     return;
   }
   boton=document.createElement('button');
-  boton.type = 'button';
-  boton.className = 'abrir-pergamino';
-  boton.setAttribute('aria-controls', carta.id);
-  boton.innerHTML = '<span>Desliza para abrir la carta</span><i aria-hidden="true">→</i>';
-  const estilo = document.createElement('style');
-  estilo.textContent = `
-    .abrir-pergamino {display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto;padding:10px 20px;min-height:44px;border:1px solid #aa874d;border-radius:22px;background:#fff2cf;color:#47351e;font:600 16px Georgia,serif;cursor:pointer;touch-action:pan-y}
-    .abrir-pergamino i {font-style:normal;animation:indicar-deslizamiento 1.65s ease-in-out 4}
-    @keyframes indicar-deslizamiento {50%{transform:translateX(7px)}}
-    @media(prefers-reduced-motion:reduce){.abrir-pergamino i{animation:none}}
-  `;
-  document.head.append(estilo);
+  boton.type='button';
+  boton.className='abrir-pergamino';
+  boton.setAttribute('aria-controls',carta.id);
+  boton.innerHTML='Desliza para abrir la carta<i aria-hidden="true">→</i>';
   carta.before(boton);
-  let inicio;
-  boton.onpointerdown = evento => {
-    inicio = evento.clientX;
-    boton.setPointerCapture(evento.pointerId);
-  };
-  boton.onpointermove = evento => {
-    if (inicio !== undefined && Math.abs(evento.clientX - inicio) >= 38) abrir();
-  };
-  boton.onpointercancel = boton.onpointerup = () => {inicio = undefined};
-  boton.onclick = abrir;
-  // Evita que el controlador antiguo de cada HTML arranque otra apertura.
-  audio.addEventListener('ended', evento=>{
-    evento.stopImmediatePropagation();
-    abrir();
+  let ignorar=false;
+  for(const zona of [boton,carta]){
+    zona.addEventListener('pointerdown',e=>{
+      if(fin||animando||mano||!e.isPrimary||e.button!==0)return;
+      ignorar=false;
+      mano={id:e.pointerId,x:e.clientX,y:window.scrollY,distancia:Math.min(210,zona.clientWidth*.52)};
+      zona.setPointerCapture(e.pointerId);
+    });
+    zona.addEventListener('pointermove',e=>{
+      if(!mano||mano.id!==e.pointerId)return;
+      const dx=Math.abs(e.clientX-mano.x);
+      if(dx<5&&!ignorar)return;
+      ignorar=true;
+      mostrar(dx/mano.distancia);
+      if(!reducido){
+        const r=carta.getBoundingClientRect();
+        const extra=Math.max(0,r.top+window.scrollY-mano.y-Math.max(14,(innerHeight-r.height)/2));
+        window.scrollTo(0,mano.y+extra*suave(limite(estado/.7)));
+      }
+    });
+    const soltar=e=>{
+      if(!mano||mano.id!==e.pointerId)return;
+      const y=mano.y;
+      mano=null;
+      const abrir=automatico||(estado>=.38&&e.type!=='pointercancel');
+      if(!abrir&&ignorar)window.scrollTo(0,y);
+      if(ignorar||automatico)continuar(abrir);
+    };
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])zona.addEventListener(ev,soltar);
+  }
+  boton.onclick=e=>{if(!ignorar||!e.detail)continuar(true,450)};
+  audio.addEventListener('ended',e=>{
+    e.stopImmediatePropagation();
+    automatico=true;
+    if(!mano)continuar(true,750);
   },true);
 })();
