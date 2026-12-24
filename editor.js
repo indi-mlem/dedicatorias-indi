@@ -1,3 +1,22 @@
+// fondoIndira233
+(() => {
+  const base = new URL('.',document.currentScript.src).href;
+  const style = document.createElement('style');
+  style.textContent = `
+    @font-face{font-family:Almendra;src:url("${base}Almendra-Regular.ttf") format("truetype");font-display:swap}
+    html {background:#e9a365}
+    html body {background:transparent;isolation:isolate;color:#542915}
+    body::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:#e9a365 url("${base}atardecer-pergamino.webp") center/cover no-repeat}
+    @media (orientation:portrait) {
+      body::before {background-image:url("${base}atardecer-pergamino-vertical.webp");background-size:100% 100%}
+    }
+    main .todas {background:transparent;color:#542915;font:1.12rem/1.2 Almendra,Georgia,serif;padding:10px 6px;border-radius:0;text-shadow:0 1px 3px #ffd797}
+    main .todas:hover,main .todas:focus-visible {text-decoration:underline;text-underline-offset:4px}
+    main .fila {text-align:center}
+    main .puntos i {background:#622d15}
+  `;
+  document.head.appendChild(style);
+})();
 /* Cuatro toques abren el editor. Los ajustes locales se pueden exportar como JSON. */
 (function () {
   var c = document.getElementById('c');
