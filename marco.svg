@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 240 240">
+<defs>
+ <linearGradient id="wood" x2="0" y2="1">
+ <stop stop-color="#4f2411"/><stop offset=".09" stop-color="#8f4921"/><stop offset=".19" stop-color="#df9e52"/><stop offset=".29" stop-color="#a55b2a"/><stop offset=".42" stop-color="#713316"/><stop offset=".68" stop-color="#a15a28"/><stop offset=".79" stop-color="#efb562"/><stop offset=".87" stop-color="#af692f"/><stop offset="1" stop-color="#542310"/>
+ </linearGradient>
+ <linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fff5a8"/><stop offset=".4" stop-color="#ebb358"/><stop offset=".65" stop-color="#fff2a1"/><stop offset="1" stop-color="#be722b"/></linearGradient>
+ <g id="rail">
+ <path d="M0 0H240L230 10H10Z" fill="url(#wood)"/>
+ <g fill="none" stroke="#351505" stroke-width=".7" opacity=".58">
+ <path d="M3 3Q27 4.7 47 4T105 3.9T163 3.5T236 3M6 6Q49 7.7 67 5.3T108 5.8T171 5.7T234 6M13 7Q48 7.8 72 6.3T121 6.9T174 6.9T229 7M67 5.5Q79 3.5 94 5.6Q80 7.5 67 5.5Z"/>
+ </g>
+ <path d="M11 8H229" stroke="#ffda86" stroke-width=".8"/>
+ <path d="M99 5H110L120 1L130 5H141L130 6L120 9.5L110 6Z" fill="#51220e"/>
+ <path d="M102 5.3L114 4.8L120 2L126 4.8L138 5.3L126 5.9L120 8.6L114 5.9Z" fill="url(#gold)"/>
+ <path d="M116 5.3L120 3.6L124 5.3L120 7Z" fill="#833515"/>
+ </g>
+ <g id="bend">
+ <path d="M.6.6H37Q24 3 19 10C14 9 10 14 10 19Q3 24 .6 37Z" fill="#56260f" stroke="#48200d" stroke-width="1"/>
+ <path d="M1 34Q4 19 8 15C11 12 11 8 8 8C8 11 12 11 15 8Q19 4 34 1" stroke="#f7c874" fill="none" stroke-width=".9"/>
+ <path d="M3 3Q11 2 14 5L9 6L6 9L5 14Q2 11 3 3ZM12 10Q18 2 25 4Q22 9 12 10ZM10 12Q2 18 4 25Q9 22 10 12Z" fill="url(#gold)"/>
+ <path d="M4 4L9 9M6 20L9 14M20 6L14 9" stroke="#83451c" stroke-width=".8"/>
+ <path d="M8 8Q15 9 17 17Q9 15 8 8Z" fill="url(#gold)" stroke="#532208" stroke-width="1"/>
+ <path d="M10 10L15 15" stroke="#894218"/>
+ </g>
+</defs>
+<use href="#rail"/><use href="#rail" transform="rotate(90 120 120)"/><use href="#rail" transform="rotate(180 120 120)"/><use href="#rail" transform="rotate(270 120 120)"/>
+<use href="#bend"/><use href="#bend" transform="rotate(90 120 120)"/><use href="#bend" transform="rotate(180 120 120)"/><use href="#bend" transform="rotate(270 120 120)"/>
+</svg>
