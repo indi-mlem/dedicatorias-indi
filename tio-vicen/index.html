@@ -82,6 +82,14 @@
   <h1>🎂 Feliz cumpleaños, Indi</h1>
   <p>Soy Tío Vicen, y esta es mi dedicatoria.</p>
   <audio id="aud" controls preload="metadata" src="audio.mp3"></audio>
+  <button type="button" class="todas" id="leer-carta" aria-controls="carta" aria-expanded="false" style="border:0;cursor:pointer;margin-top:12px">Leer la carta</button>
+  <section class="carta" id="carta" aria-label="Carta de Tío Vicen" hidden>
+    <div class="rodillo t"></div>
+    <div class="enrollado"></div>
+    <div class="desplegable"><div class="hoja"><a href="carta-vicente.png"><img src="carta-vicente.png" alt="Te deseo que pases un cumpleaños feliz, muchos abrazos. Vicente." decoding="async"></a></div></div>
+    <div class="rodillo b"></div>
+    <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
+  </section>
 
 </main>
 <script>
@@ -127,7 +135,14 @@
     if(img.complete&&img.naturalWidth)arranca();else img.addEventListener('load',arranca,{once:true});
   }
   function abre(){carta.hidden=false;usuario=false;carta.scrollIntoView({block:'center'});setTimeout(desenrolla,80);}
-  if(aud&&carta)aud.addEventListener('ended',abre);
+  var botonCarta=document.getElementById('leer-carta');
+  function mostrarCarta(){
+    if(!carta.hidden)return;
+    botonCarta.setAttribute('aria-expanded','true');
+    abre();
+  }
+  botonCarta.addEventListener('click',mostrarCarta);
+  if(aud&&carta)aud.addEventListener('ended',mostrarCarta);
   if(!aud&&carta){
     abierta=true;
     var vent0=carta.querySelector('.desplegable');
