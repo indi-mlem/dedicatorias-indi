@@ -87,6 +87,14 @@
   <p>Soy Tío Rober, y esta es mi dedicatoria.</p>
 
   <video class="vid" controls="" playsinline="" preload="metadata" src="video.mp4?v=2dd4c554"></video>
+  <button type="button" class="todas" id="leer-carta" aria-controls="carta" aria-expanded="false" style="border:0;cursor:pointer;margin-top:12px">Leer la carta</button>
+  <section class="carta" id="carta" aria-label="Carta de Tío Rober" hidden>
+    <div class="rodillo t"></div>
+    <div class="enrollado"></div>
+    <div class="desplegable"><div class="hoja"><a href="carta-roberto.png"><img src="carta-roberto.png" alt="Feliz cumpleaños maja, que sigas repartiendo esa alegría que llevas dentro por muchos años más, Roberto Baldominos." decoding="async"></a></div></div>
+    <div class="rodillo b"></div>
+    <div class="cinta"></div><i class="boton"></i><i class="mariq"></i>
+  </section>
 
 </main>
 <script>
@@ -132,12 +140,14 @@
     if(img.complete&&img.naturalWidth)arranca();else img.addEventListener('load',arranca,{once:true});
   }
   function abre(){carta.hidden=false;usuario=false;carta.scrollIntoView({block:'center'});setTimeout(desenrolla,80);}
-  if(aud&&carta)aud.addEventListener('ended',abre);
-  if(!aud&&carta){
-    abierta=true;
-    var vent0=carta.querySelector('.desplegable');
-    carta.classList.add('ver');vent0.style.height='auto';
+  var botonCarta=document.getElementById('leer-carta');
+  function mostrarCarta(){
+    if(!carta.hidden)return;
+    botonCarta.setAttribute('aria-expanded','true');
+    abre();
   }
+  botonCarta.addEventListener('click',mostrarCarta);
+  document.querySelector('video.vid').addEventListener('ended',mostrarCarta);
   if('mediaSession' in navigator){
     navigator.mediaSession.metadata=new MediaMetadata({title:'Dedicatoria de Tío Rober',artist:'Feliz cumpleaños, Indi',artwork:[{src:'foto1.jpg'}]});
   }
