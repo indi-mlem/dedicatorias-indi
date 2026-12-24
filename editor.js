@@ -507,7 +507,7 @@
       +estrella(210,42,.86)+punto(201,66,2.2,oro,tinta)
       +ambos(path('M177 52C158 41 154 30 170 24C182 20 187 35 179 36Q171 37 173 31M185 59Q173 65 159 61','none','#895825',1)
         +estrella(161,35,.77)+estrella(180,63,.52)+punto(187,32,1.2,miel));
-    return papel()+ambos(rama())+luna+serie(32,()=>punto(72+azar()*256,27+azar()*41,azar()*.95+.25,'#b0803c'));
+    return ambos(rama())+luna+serie(32,()=>punto(72+azar()*256,27+azar()*41,azar()*.95+.25,'#b0803c'));
   }
   function abeto(x,y,k){
     return grupo(x,y,azar()*6-3,k,path('M-1 0L0-33L2 0Z',tinta)+path('M0-42Q-3-30-7-26L-3-27Q-7-20-10-17L-5-18L-12-8L-6-10L-12-4Q0 0 12-5L6-11L11-9L5-19L9-17L3-27L6-25Q1-36 0-42Z',azar()>.5?pino:'#627050',tinta,.95)+path('M0-34L0-5M-1-22L-4-19M0-15L5-11M0-12L-6-7','none','#e2c47a',.84));
@@ -531,7 +531,7 @@
       +hojaVerde(39,77,-48,1.45,pino)+hojaVerde(41,76,15,1.42,'#879349')+hojaVerde(30,81,-69,.97,'#64754b')+estrella(23,54,.43)+estrella(38,39,.63)+estrella(76,20,.7));
     return fondo+casita(121,64,.78)+casita(141,66,.56)+abeto(165,64,.6)+abeto(245,60,.75)+abeto(269,63,.6)+casita(280,63,.66)+bosque
       +serie(42,i=>{let x=i<21?53+azar()*125:239+azar()*110;return punto(x,68+azar()*10,azar()*1.25+.4,i%4?'#ffe3a2':'#aa4524');})
-      +'<g transform="translate(0 114) scale(1 -1)">'+papel()+'</g>';
+      ;
   }
   function lacre(){
     const cinta=path('M181 3Q196 0 217 3L218 83L200 72L181 86Z','#31554b',tinta,1.7)
@@ -656,23 +656,31 @@
   }
   if(audio)instalarVoz(audio);
   if(!hoja)return;
+  const cilindro=dibujo(42,papel());
   const luna=dibujo(96,cabecera()), valle=dibujo(114,pie()), sello=dibujo(92,lacre());
   const textura=`<svg xmlns="http://www.w3.org/2000/svg" width="168" height="168"><filter id="fibra"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#fibra)" opacity=".16"/></svg>`;
   const papelFondo='linear-gradient(90deg,#bd854599,transparent 4%,#fff5cf50 25%,transparent 90%,#aa69287a),radial-gradient(ellipse at center,#fffae6 20%,#fff2cd 69%,#efd195 100%)';
   const estilo=document.createElement('style');
   estilo.textContent=`
-    #carta.valle {margin:20px -10px 84px;isolation:isolate;filter:drop-shadow(0 6px 5px #5a320f29);container-type:inline-size}
+    #carta.valle {margin:20px -10px 38px;overflow-anchor:none;isolation:isolate;filter:drop-shadow(0 6px 5px #5a320f29);container-type:inline-size}
     .valle .rodillo,.valle .boton{background:none!important;box-shadow:none;border-radius:0;pointer-events:none}
     .valle .rodillo{height:auto;margin:0;width:100%;overflow:visible}
     .valle .rodillo.t{aspect-ratio:400/29}
-    .valle .rodillo.b{aspect-ratio:400/34}
+    .valle .rodillo.b{aspect-ratio:400/29}
     .valle .rodillo::after,.valle .cinta,.valle .mariq{display:none}
     .valle .rodillo::before,.valle .hoja::before,.valle .hoja::after,.valle .boton::before{content:"";position:absolute;inset:auto 0;width:100%;height:auto;border-radius:0;box-shadow:none;background:center/100% 100% no-repeat;pointer-events:none}
-    .valle .rodillo.t::before{top:0;aspect-ratio:400/96;background-image:${url(luna)}}
-    .valle .rodillo.b::before{bottom:0;aspect-ratio:400/114;background-image:${url(valle)}}
+    .valle .rodillo.t::before{top:0;aspect-ratio:400/42;background-image:${url(cilindro)}}
+    .valle .rodillo.b::before{bottom:0;aspect-ratio:400/42;background-image:${url(cilindro)};transform:scaleY(-1)}
     .valle .desplegable,.valle .enrollado{margin:0 9%;background:${papelFondo};border-radius:0;box-shadow:inset 1px 0 #80562d,inset -1px 0 #80562d}
-    .valle .enrollado{height:46px;height:12cqw;transition:height .72s ease .18s}
-    .valle.ver .enrollado{height:0;margin:0 9%}
+
+    #carta.valle .enrollado{display:none}
+    #carta.valle .desplegable{height:5cqw;overflow:visible;clip-path:inset(-4cqw -11cqw)}
+    #carta.valle .rodillo{z-index:8}
+    #carta.valle .boton{z-index:9}
+    #carta.valle:not(.ver) .hoja{visibility:hidden}
+    #carta.valle.desenrollando .hoja{top:50%;transform:translateY(-50%)}
+    #carta.valle .hoja img{transition:none}
+    #carta.valle .desplegable::before,#carta.valle .desplegable::after{z-index:4}
     .valle .hoja{background:transparent;padding:16% 4.1% 25%;isolation:isolate}
     .valle .hoja::before{inset:0 2.2%;width:auto;border-left:1px solid #ab783c90;border-right:1px solid #ab783c90;outline:1px dotted #b77c354a;outline-offset:2px}
     .valle .hoja::after{inset:0;background:${url(textura)} repeat;mix-blend-mode:multiply;z-index:0}
@@ -685,18 +693,9 @@
     #carta.valle.ver .boton{display:none}
     #carta.valle .boton{transition:opacity .28s ease,transform .28s ease}
     #carta.valle.soltar .boton{opacity:0;transform:translateY(12px) rotate(9deg)}
-    #carta.valle .enrollado{transition:height .72s ease,opacity .72s ease}
-    #carta.valle .rodillo.b::before{clip-path:inset(70.2% 0 0)}
-    .valle:not(.ver) .rodillo.b::before{clip-path:inset(65% 0 0)}
-    .valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 29%)}
-    .valle .rodillo.b::before{clip-path:inset(70.2% 0 0)}
-    .valle .rodillo.t::before,.valle:not(.ver) .rodillo.t::before{clip-path:inset(0 0 69.8%)}
-    .valle .enrollado{height:5cqw}
-    .valle .hoja img{transition:none}
-    .valle .desplegable{overflow:hidden}
     .valle .ornamento{position:absolute;left:50%;width:100cqw;transform:translateX(-50%);pointer-events:none;background-size:100% 100%;z-index:2}
     .valle .ornamento.superior{top:-7.25cqw;aspect-ratio:400/96;background-image:${url(luna)}}
-    .valle .ornamento.inferior{bottom:-8.5cqw;aspect-ratio:400/114;background-image:${url(valle)}}
+    .valle .ornamento.inferior{bottom:-7.25cqw;aspect-ratio:400/114;background-image:${url(valle)}}
     .valle .rodillo.b{transform-origin:top;z-index:6}
     @media(prefers-reduced-motion:reduce){.valle *,.valle *::before{animation:none!important;transition:none!important}}
   `;
@@ -729,7 +728,7 @@ if (document.querySelector('.valle .hoja img')) {
   const audio=document.getElementById('aud');
   let boton, iniciada=false;
   carta.classList.remove('ver');
-  panel.style.height='0px';
+  panel.style.height='5cqw';
   const pausa=ms=>new Promise(fin=>setTimeout(fin,ms));
   async function abrir(){
     if(iniciada)return;
@@ -739,7 +738,7 @@ if (document.querySelector('.valle .hoja img')) {
       boton.remove();
       carta.tabIndex=-1;
       carta.focus({preventScroll:true});
-      carta.scrollIntoView({block:'start'});
+      carta.scrollIntoView({block:'nearest'});
     }
     const reducir=matchMedia('(prefers-reduced-motion: reduce)').matches;
     if(!reducir){
@@ -751,19 +750,38 @@ if (document.querySelector('.valle .hoja img')) {
       carta.classList.add('soltar');
       await pausa(290);
     }
-    carta.classList.add('ver');
-    if(!reducir){
-      const opts={duration:2600,easing:'cubic-bezier(.36,.02,.22,1)'};
-      // El borde inferior avanza con el papel, incluso al cambiar la orientación.
 
-      if(panel.animate){
-        const tramos=()=>[{height:'0px'},{height:hoja.offsetHeight+'px'}];
-        const avance=panel.animate(tramos(),opts);
-        const ajuste=window.ResizeObserver && new ResizeObserver(()=>avance.effect.setKeyframes(tramos()));
-        ajuste?.observe(hoja);
-        try{await avance.finished;}catch{}finally{ajuste?.disconnect();}
-      }
+    // El papel conserva su escala. Los cilindros descubren ambas mitades a la vez.
+    if(!reducir){
+      const cerrado=panel.getBoundingClientRect().height;
+      const origen=scrollY, margen=Math.max(0,carta.getBoundingClientRect().top-12);
+      // Margen suficiente para mantener el centro incluso si la página cabe en pantalla.
+      const espacio=innerHeight-carta.getBoundingClientRect().bottom;
+      if(espacio>38)carta.style.marginBottom=espacio+'px';
+      const eventos=['wheel','touchstart','pointerdown','keydown'];
+      let seguir=true;
+      const detener=()=>{seguir=false};
+      eventos.forEach(ev=>window.addEventListener(ev,detener,{passive:true}));
+      carta.classList.add('ver','desenrollando');
+      await new Promise(fin=>{
+        let inicio;
+        function fotograma(t){
+          if(inicio===undefined)inicio=t;
+          const x=Math.min(1,(t-inicio)/2600);
+          const p=x*x*(3-2*x);
+          const extension=(hoja.offsetHeight-cerrado)*p;
+          panel.style.height=(cerrado+extension)+'px';
+          if(espacio>38)carta.style.marginBottom=Math.max(38,espacio-extension/2)+'px';
+          // Compensar media apertura en la ventana sin tapar la primera línea de cartas largas.
+          if(seguir&&margen>0)window.scrollTo(0,origen+Math.min(margen,extension/2));
+          if(x<1)requestAnimationFrame(fotograma);else fin();
+        }
+        requestAnimationFrame(fotograma);
+      });
+      eventos.forEach(ev=>window.removeEventListener(ev,detener));
     }
+    carta.classList.add('ver');
+    carta.classList.remove('desenrollando');
     panel.style.height='auto';
   }
   if(!audio||!carta.hidden){
