@@ -54,6 +54,37 @@
     });
   }
 
+  function curva(a) {
+    var valores = [];
+    for (var i=0; i<=64; i++) {
+      var x = i/64;
+      var y = Math.pow(x, Math.pow(2, -a[0]/100));
+      var peso = y < .5 ? a[1] : a[2];
+      var t = 2 * Math.min(y, 1-y);
+      y += peso / 100 * .15 * 16*t*t*(1-t)*(1-t);
+      y += a[3] / 100 * y*(1-y)*(2*y-1)*1.5;
+      valores.push(Math.max(0, Math.min(1,y)).toFixed(5));
+    }
+    return valores.join(' ');
+  }
+
+  function applyLight(context, width, height, adjustment) {
+    if (!Array.isArray(adjustment) || !adjustment.some(Boolean)) return;
+    const curve = curva(adjustment).split(' ').map(Number);
+    const lookup = Array.from({length:256}, (_, value) => {
+      const offset = value * 64 / 255;
+      const i = Math.min(63, Math.floor(offset));
+      return Math.round(255 * (curve[i] + (curve[i + 1] - curve[i]) * (offset - i)));
+    });
+    const pixels = context.getImageData(0, 0, width, height);
+    for (let i = 0; i < pixels.data.length; i += 4) {
+      for (let channel = 0; channel < 3; channel++) {
+        pixels.data[i + channel] = lookup[pixels.data[i + channel]];
+      }
+    }
+    context.putImageData(pixels, 0, 0);
+  }
+
   async function syncCover(tile) {
     const target = tile.querySelector('img');
     if (!target || new URL(tile.href).origin !== location.origin) return;
@@ -67,10 +98,11 @@
     if (!ownCover) return;
     const key = ownCover.dataset.f;
     const crop = store['@recorte:' + gallery.dataset.slug + '/' + key] || store[key];
+    const adjustment = store['@luz:' + gallery.dataset.slug + '/' + key];
     const normalized = Array.isArray(crop) && crop.length === 4 ? crop : null;
     const pixels = normalized ? null : pixelFrame(page, key);
     // Older galleries already serve the cropped image as the slide's src.
-    if (!normalized && !pixels && !ownCover.dataset.crop && !baked[key]) return;
+    if (!normalized && !pixels && !ownCover.dataset.crop && !baked[key] && !adjustment?.some(Boolean)) return;
     const source = normalized
       ? ownCover.dataset.orig || ownCover.getAttribute('src')
       : ownCover.getAttribute('src');
@@ -91,7 +123,9 @@
     const scale = Math.min(1, 600 / Math.max(width, height));
     canvas.width = Math.max(1, Math.round(width * scale));
     canvas.height = Math.max(1, Math.round(height * scale));
-    canvas.getContext('2d').drawImage(photo, x, y, width, height, 0, 0, canvas.width, canvas.height);
+    const context = canvas.getContext('2d');
+    context.drawImage(photo, x, y, width, height, 0, 0, canvas.width, canvas.height);
+    applyLight(context, canvas.width, canvas.height, adjustment);
     target.width = canvas.width;
     target.height = canvas.height;
     target.src = canvas.toDataURL('image/webp', 0.9);
