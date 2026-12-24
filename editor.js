@@ -1,4 +1,4 @@
-// fondoIndira247
+// fondoIndira248
 (() => {
   const base = new URL('.',document.currentScript.src).href;
 
@@ -976,11 +976,15 @@ function finishWrap(wrap,advance){
  };
  const destination=advance?wrap.width:0;
  if(reducedMotion.matches||!wrap.track.animate){complete();return}
- const animation=wrap.track.animate(
-  [wrap.track.style.transform||'translate3d(0,0,0)','translate3d('+(-wrap.direction*destination)+'px,0,0)'],
-  {duration:185,easing:'ease-out',fill:'forwards'}
- );
- animation.finished.then(complete,complete);
+ try {
+  const animation=wrap.track.animate([
+   {transform:wrap.track.style.transform||'translate3d(0,0,0)'},
+   {transform:'translate3d('+(-wrap.direction*destination)+'px,0,0)'}
+  ],{duration:185,easing:'ease-out',fill:'forwards'});
+  animation.finished.then(complete,complete);
+ } catch (error) {
+  complete();
+ }
 }
 
 function step(direction){
