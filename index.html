@@ -26,6 +26,16 @@
   .vacio{display:none;margin:26px 0;opacity:.7;font-size:.95rem}
   .t[hidden]{display:none}
 .inicial{display:grid;place-items:center;aspect-ratio:420/370;background:radial-gradient(#fff9e8,#efd39b);border-radius:3px;font:italic clamp(34px,10vw,62px) Georgia,serif;color:#573420}</style>
+<script>
+  // Actualizar una vez la copia de las páginas que mantienen el enlace antiguo.
+  try {
+    if(!sessionStorage.getItem('pergamino129')) {
+      fetch('editor.js?v=7f6a0cc7',{cache:'reload'}).then(r=>r.ok?r.text():'').then(js=>{
+        if(js.includes('desenrollando'))sessionStorage.setItem('pergamino129','1');
+      }).catch(()=>{});
+    }
+  } catch {}
+</script>
 </head>
 <body>
 <main>
