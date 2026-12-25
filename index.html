@@ -123,6 +123,8 @@
       background-size:100% 100%;
     }
   }
+  #rejilla.portadas-continuas {display:block;position:relative}
+  #rejilla.portadas-continuas .t {position:absolute;width:calc((100% - 14px)/2)}
 </style>
 <script>
   try {
@@ -262,6 +264,37 @@
   function norm(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9ñ]/g,'');}
   tiles.forEach(function(t){t._n=norm(t.querySelector('span').textContent+(t.dataset.alias||""));t._r=parseFloat(t.getAttribute('data-r'))||1.33;});
   function coincide(nombre,b){var i=0;for(var k=0;k<nombre.length&&i<b.length;k++)if(nombre.charAt(k)===b.charAt(i))i++;return i===b.length;}
+  // Colocar las portadas por orden de lectura, conservando su encuadre.
+  var pendiente = false;
+  function distribuir(){
+    pendiente = false;
+    var ancho = rej.clientWidth;
+    if (!ancho) return;
+    var espacio = parseFloat(getComputedStyle(rej).columnGap) || 14;
+    var columna = (ancho - espacio) / 2;
+    var alto = [0, 0];
+    tiles.forEach(function(t){
+      if (t.style.display === 'none') return;
+      var lado = alto[0] <= alto[1] ? 0 : 1;
+      t.style.left = (lado * (columna + espacio)) + 'px';
+      t.style.top = alto[lado] + 'px';
+      alto[lado] += t.getBoundingClientRect().height + espacio;
+    });
+    rej.style.height = Math.max(0, Math.max.apply(null, alto) - espacio) + 'px';
+  }
+  function programar(){
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(distribuir);
+  }
+  rej.classList.add('portadas-continuas');
+  if (window.ResizeObserver) {
+    var observador = new ResizeObserver(programar);
+    tiles.forEach(function(t){observador.observe(t);});
+  }
+  rej.addEventListener('load', programar, true);
+  window.addEventListener('resize', programar);
+  if (document.fonts) document.fonts.ready.then(programar);
   function pinta(){
     var b=norm(q.value),n=0;
     caja.classList.toggle('lleno',q.value.length>0);
@@ -271,6 +304,7 @@
       if(visible)n++;
     });
     vacio.style.display=n?'none':'block';
+    programar();
   }
   q.addEventListener('input',pinta);
   document.getElementById('x').addEventListener('click',function(){q.value='';pinta();q.focus();});
