@@ -30,6 +30,9 @@
     html {background:#e9a365}
     html body {background:transparent;isolation:isolate;color:#542915}
     body::before {content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:#e9a365 url("${base}atardecer-pergamino.webp") center/cover no-repeat}
+    @media (hover:none), (pointer:coarse) {
+      body::before {bottom:auto;height:100vh;height:100lvh}
+    }
     @media (orientation:portrait) {
       body::before {background-image:url("${base}atardecer-pergamino-vertical.webp");background-size:100% 100%}
     }
@@ -812,12 +815,6 @@ if (document.querySelector('.valle .hoja img')) {
     .abrir-pergamino,#carta.valle,#carta.valle *{-webkit-tap-highlight-color:transparent}
     #carta.valle.en-gesto,#carta.valle.en-gesto *,.abrir-pergamino{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
     #carta.valle:focus,.abrir-pergamino[aria-expanded=true]:focus{outline:none}
-    #carta.valle.pulso{transform-origin:50% 38px;animation:latidoPapel 440ms ease-out}
-    #carta.valle.pulso .boton::before{transform-origin:50% 40%;animation:latidoLacre 540ms ease-out}
-    #carta.valle.pulso::after{content:"";position:absolute;pointer-events:none;z-index:10;left:50%;top:9.6cqw;width:13cqw;aspect-ratio:1;border:2px solid #ffdc7f;border-radius:50%;box-shadow:0 0 11px #ffb13c,inset 0 0 7px #ffdb86;opacity:0;animation:ondaLacre 560ms 75ms ease-out}
-    @keyframes latidoPapel{0%,100%{transform:none}20%{transform:scale(.965,.92)}52%{transform:scale(1.015,1.05)}}
-    @keyframes latidoLacre{0%,100%{transform:none}17%{transform:scale(.89)}48%{transform:scale(1.16) rotate(-4deg);filter:drop-shadow(0 2px 6px #f7a523)}76%{transform:scale(.985) rotate(1deg)}}
-    @keyframes ondaLacre{0%{opacity:0;transform:translate(-50%,-50%) scale(.87)}18%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(2.35)}}
     #carta.valle.espera{cursor:pointer;touch-action:manipulation}
     #carta.valle.espera .boton::before{transform-origin:50% 40%;animation:invitar 3.6s ease-in-out infinite}
     @keyframes invitar{0%,55%,100%{transform:none}68%{transform:translateY(-3px) rotate(-2.2deg) scale(1.035)}82%{transform:translateY(-1px) rotate(1.6deg) scale(1.018)}}
@@ -863,7 +860,7 @@ if (document.querySelector('.valle .hoja img')) {
     panel.style.height='auto';
     hoja.style.removeProperty('--desfase');
     carta.classList.add('ver');
-    carta.classList.remove('desenrollando','en-gesto','pulso');
+    carta.classList.remove('desenrollando','en-gesto');
     if(boton){
       const enfocado=document.activeElement===boton && boton.matches(':focus-visible');
       boton.remove();
@@ -874,7 +871,6 @@ if (document.querySelector('.valle .hoja img')) {
     if(fin||animando)return;
     animando=true;
     carta.classList.remove('espera');
-    if(!reducido)carta.classList.add('pulso');
     boton.setAttribute('aria-expanded','true');
     const duracion=reducido?0:2800;
     const inicio=performance.now();
@@ -885,11 +881,12 @@ if (document.querySelector('.valle .hoja img')) {
     const y=window.scrollY;
     function paso(t){
       const x=duracion?limite((t-inicio)/duracion):1;
-      mostrar(suave(x));
-      if(seguir){
+      const estado=suave(x);
+      mostrar(estado);
+      if(seguir && estado>.28){
         const r=carta.getBoundingClientRect();
         const extra=Math.max(0,r.top+window.scrollY-y-Math.max(14,(innerHeight-r.height)/2));
-        window.scrollTo(0,y+extra*suave(limite(x*2.5)));
+        window.scrollTo(0,y+extra*suave(limite((estado-.28)/.4)));
       }
       if(x<1)return requestAnimationFrame(paso);
       eventos.forEach(ev=>window.removeEventListener(ev,detener));
