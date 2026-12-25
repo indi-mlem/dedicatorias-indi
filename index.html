@@ -261,9 +261,9 @@
   var rej=document.getElementById('rejilla'),
       tiles=Array.prototype.slice.call(rej.querySelectorAll('.t')),
       q=document.getElementById('q'),caja=document.getElementById('caja'),vacio=document.getElementById('vacio');
-  function norm(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9ñ]/g,'');}
-  tiles.forEach(function(t){t._n=norm(t.querySelector('span').textContent+(t.dataset.alias||""));t._r=parseFloat(t.getAttribute('data-r'))||1.33;});
-  function coincide(nombre,b){var i=0;for(var k=0;k<nombre.length&&i<b.length;k++)if(nombre.charAt(k)===b.charAt(i))i++;return i===b.length;}
+  function norm(t){return t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();}
+  tiles.forEach(function(t){t._n=norm(t.querySelector('span').textContent);t._r=parseFloat(t.getAttribute('data-r'))||1.33;});
+  function coincide(nombre,b){return nombre.includes(b);}
   // Colocar las portadas por orden de lectura, conservando su encuadre.
   var pendiente = false;
   function distribuir(){
